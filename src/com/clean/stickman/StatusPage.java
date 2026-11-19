@@ -24,12 +24,14 @@ public class StatusPage extends Page {
     /** "Start here" card, shown until a button has been changed. */
     LinearLayout start;
     long refreshedAt, liveShownAt = -1;
+    /** Health check, buffering check + speed test, crashes, speed up an app. */
+    final HealthCards health = new HealthCards();
     /** App names for the Live activity lines (looked up once per package). */
     final StatusText.Label label = pkg -> ButtonEditor.appLabel(a, pkg);
 
     @Override public String title() { return "Status"; }
 
-    @Override public String subtitle() { return "Is Stickman working, and how the stick is doing."; }
+    @Override public String subtitle() { return "Is Stickman working, how the stick is doing, and what to fix when it's slow or buffers."; }
 
     @Override public View build(MainActivity act) {
         a = act;
@@ -70,6 +72,7 @@ public class StatusPage extends Page {
         os = stat(row2, "Fire OS");
         l.addView(row1, new LinearLayout.LayoutParams(-1, -2));
         l.addView(row2, new LinearLayout.LayoutParams(-1, -2));
+        l.addView(health.build(a));
 
         LinearLayout lv = Theme.card(a);
         lv.addView(Theme.heading(a, "Live activity"));
@@ -118,6 +121,7 @@ public class StatusPage extends Page {
 
     @Override public void onTick() {
         if (a == null) return;
+        health.onTick();
         daemons.setText(daemonText());
         // a connect/auth failure produces no per-command callback
         if (!Bridge.busy && Bridge.lastResult.startsWith("FAIL") && Bridge.lastResultAt >= refreshedAt
@@ -177,6 +181,7 @@ public class StatusPage extends Page {
 
     @Override public void onResult(String cmd, String output, boolean ok) {
         if (a == null) return;
+        health.onResult(cmd, output, ok);
         // a later successful start (e.g. Try again in the trouble dialog) must not leave an old failure next to Refresh;
         // reading again would take the VPN once more, so just offer it
         if (ok && Ensure.MARKER.equals(cmd) && info.getText().toString().startsWith("Couldn't read"))

@@ -31,9 +31,10 @@ import java.util.Set;
 /**
  * "Is my stick OK?": a one-tap health report (savable as text), "Why is it buffering?" (network check + speed test
  * turned into one verdict), the apps that keep crashing with a fix for each, and "Speed up an app" with its start time
- * measured before and after. Parsing and judging live in core (Health, NetCheck, LaunchTime, SpeedTest).
+ * measured before and after. Shown on the Status page (StatusPage forwards onTick / onResult). Parsing and judging live
+ * in core (Health, NetCheck, LaunchTime, SpeedTest).
  */
-public class HealthPage extends Page {
+final class HealthCards {
     static final int GOOD = 0xFF8FD18F, BAD = 0xFFFF6B5B;
     static final String SPED_UP = "health.spedUp";
 
@@ -51,15 +52,10 @@ public class HealthPage extends Page {
     boolean testing;
     final Health.Label label = pkg -> ButtonEditor.appLabel(a, pkg);
 
-    @Override public String title() { return "Health"; }
-
-    @Override public String subtitle() { return "Is the stick OK? Find what slows it down or makes it buffer, and fix it."; }
-
-    @Override public View build(MainActivity act) {
+    /** The cards, in a column to add to the Status page. */
+    LinearLayout build(MainActivity act) {
         a = act;
         LinearLayout l = Theme.column(a);
-        l.addView(Theme.title(a, title()));
-        l.addView(Theme.subtitle(a, subtitle()));
 
         // ---- health check ----
         LinearLayout hc = Theme.card(a);
@@ -132,15 +128,13 @@ public class HealthPage extends Page {
         String na = HealthCmds.SPEED_UP.unavailableLabel(Build.VERSION.SDK_INT);
         if (na != null) { chooseApp.setEnabled(false); undoSpeed.setEnabled(false); speedInfo.setText(na + "."); }
         l.addView(sc);
-        return Theme.scroll(a, l);
+        return l;
     }
-
-    @Override public void onShow() {}
 
     /** When the bridge couldn't connect at all, no per-command result comes: release what this page waits for. */
     long sentAt;
 
-    @Override public void onTick() {
+    void onTick() {
         if (a == null || Bridge.busy || !Bridge.lastResult.startsWith("FAIL") || Bridge.lastResultAt < sentAt) return;
         if (reportCmd == null && netCmd == null && launchableCmd == null && speedUpCmd == null && saveCmd == null
                 && stops.isEmpty() && resets.isEmpty() && undos.isEmpty()) return;
@@ -376,7 +370,7 @@ public class HealthPage extends Page {
 
     // ---- results ----
 
-    @Override public void onResult(String cmd, String output, boolean ok) {
+    void onResult(String cmd, String output, boolean ok) {
         if (a == null || cmd == null) return;
         String fail = ok ? null : "Couldn't reach the stick: " + Trouble.shortText(output);
         if (cmd.equals(reportCmd)) {
