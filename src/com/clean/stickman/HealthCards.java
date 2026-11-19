@@ -47,7 +47,8 @@ final class HealthCards {
     String reportCmd, netCmd, launchableCmd, speedUpCmd, saveCmd;
     String speedPkg;
     /** Fix commands this page sent and still waits for (force stop, reset app, undo speed-up), each -> its package. */
-    final Map<String, String> stops = new java.util.HashMap<>(), resets = new java.util.HashMap<>(), undos = new java.util.HashMap<>();
+    final Map<String, String> stops = new java.util.HashMap<>(), resets = new java.util.HashMap<>(), undos = new java.util.HashMap<>(),
+        putBacks = new java.util.HashMap<>();
     long reportStartedAt, reportMs = -1;
     boolean testing;
     final Health.Label label = pkg -> ButtonEditor.appLabel(a, pkg);
@@ -112,8 +113,8 @@ final class HealthCards {
         // ---- speed up an app ----
         LinearLayout sc = Theme.card(a);
         sc.addView(Theme.heading(a, "Speed up an app"));
-        sc.addView(Theme.text(a, "Compiles an app fully ahead of time so it starts and scrolls faster, and measures its start "
-            + "time before and after so you see the real difference. Uses some extra storage; lasts until the app updates.",
+        sc.addView(Theme.text(a, "Compiles the code an app really uses, as Android does when the TV is idle, and times its start before "
+            + "and after. The change stays only if the app really starts faster; otherwise Stickman puts it back.",
             14, Theme.MUTED));
         LinearLayout r3 = Theme.row(a);
         chooseApp = Theme.button(a, "Choose an app…");
@@ -319,7 +320,21 @@ final class HealthCards {
 
     // ---- speed up an app ----
 
-    Set<String> spedUp() { return new HashSet<>(Store.prefs(a).getStringSet(SPED_UP, Collections.<String>emptySet())); }
+    /** Sped-up apps: package -> the compiler filter that puts it back (stored as "pkg=filter"; a bare pkg = speed-profile). */
+    Map<String, String> spedUp() {
+        Map<String, String> m = new java.util.TreeMap<>();
+        for (String e : Store.prefs(a).getStringSet(SPED_UP, Collections.<String>emptySet())) {
+            int eq = e.indexOf('=');
+            m.put(eq < 0 ? e : e.substring(0, eq), LaunchTime.restoreFilter(eq < 0 ? null : e.substring(eq + 1)));
+        }
+        return m;
+    }
+
+    void saveSpedUp(Map<String, String> m) {
+        Set<String> s = new HashSet<>();
+        for (Map.Entry<String, String> e : m.entrySet()) s.add(e.getKey() + "=" + e.getValue());
+        Store.prefs(a).edit().putStringSet(SPED_UP, s).apply();
+    }
 
     void loadApps() {
         if (speedUpCmd != null) { speedInfo.setText("Still working on the last one: Stickman comes back when it's done."); return; }
@@ -334,14 +349,15 @@ final class HealthCards {
         final List<String> pkgs = new ArrayList<>(comps.keySet());
         Collections.sort(pkgs, (x, y) -> label.of(x).compareToIgnoreCase(label.of(y)));
         String[] names = new String[pkgs.size()];
-        Set<String> done = spedUp();
-        for (int i = 0; i < names.length; i++) names[i] = label.of(pkgs.get(i)) + (done.contains(pkgs.get(i)) ? "  (sped up)" : "");
+        Map<String, String> done = spedUp();
+        for (int i = 0; i < names.length; i++) names[i] = label.of(pkgs.get(i)) + (done.containsKey(pkgs.get(i)) ? "  (sped up)" : "");
         speedInfo.setText("");
         ThemedDialog.list(a, "Speed up which app?", names, i -> {
             final String pkg = pkgs.get(i), name = label.of(pkg);
             ThemedDialog.confirm(a, "Speed up " + name + "?",
                 "Stickman will open " + name + " twice to time it, compile it, then open it twice more to time it again. "
-                    + "It takes 1 to 5 minutes; the TV switches to " + name + " a few times and Stickman comes back when it's done.\n\n"
+                    + "It keeps the change only if " + name + " really starts faster; otherwise it puts it back.\n\n"
+                    + "It takes 1 to 5 minutes; the TV switches to " + name + " a few times and Stickman comes back when it's done. "
                     + "If " + name + " is open now, it will be closed. Don't press anything until Stickman is back.",
                 "Start", () -> {
                     speedPkg = pkg;
@@ -352,14 +368,16 @@ final class HealthCards {
     }
 
     void undoSpeedUps() {
-        final Set<String> s = spedUp();
+        final Map<String, String> s = spedUp();
         if (s.isEmpty()) { speedInfo.setText("Nothing to undo: no app has been sped up."); return; }
         List<String> names = new ArrayList<>();
-        for (String p : s) names.add(label.of(p));
+        for (String p : s.keySet()) names.add(label.of(p));
         Collections.sort(names);
-        ThemedDialog.confirm(a, "Undo speed-ups?", "Puts " + join(names, ", ") + " back to how Android compiled "
-            + (s.size() == 1 ? "it" : "them") + " at install, freeing the extra storage.", "Undo", () -> {
-                for (String p : s) send(undos, HealthCmds.reset(p), p, speedInfo, "Undoing…");
+        ThemedDialog.confirm(a, "Undo speed-ups?", "Puts " + join(names, ", ") + " back the way "
+            + (s.size() == 1 ? "it was" : "they were") + " before Stickman sped " + (s.size() == 1 ? "it" : "them") + " up.",
+            "Undo", () -> {
+                for (Map.Entry<String, String> e : s.entrySet())
+                    send(undos, HealthCmds.restore(e.getKey(), e.getValue()), e.getKey(), speedInfo, "Undoing…");
             });
     }
 
@@ -395,13 +413,22 @@ final class HealthCards {
             if (fail != null) { speedInfo.setText(fail); return; }
             LaunchTime t = LaunchTime.parse(output);
             String name = label.of(speedPkg);
-            if (t.compiled()) {
-                Set<String> s = spedUp();
-                s.add(speedPkg);
-                Store.prefs(a).edit().putStringSet(SPED_UP, s).apply();
+            String back = LaunchTime.restoreFilter(t.was);
+            if (t.keep()) {
+                Map<String, String> m = spedUp();
+                if (!m.containsKey(speedPkg)) m.put(speedPkg, back);   // a second speed-up keeps the first original
+                saveSpedUp(m);
+            } else if (t.compiled()) {
+                // no real gain (or slower): don't leave the change behind
+                send(putBacks, HealthCmds.restore(speedPkg, back), speedPkg, speedInfo, t.summary(name));
             }
             speedInfo.setText(t.summary(name));
-            ThemedDialog.message(a, t.compiled() ? name + " sped up" : "Speed up", t.summary(name));
+            ThemedDialog.message(a, t.keep() ? name + " sped up" : "Speed up " + name, t.summary(name));
+        } else if (putBacks.containsKey(cmd)) {
+            String pkg = putBacks.remove(cmd);
+            if (!(ok && output.contains("Success")))
+                speedInfo.setText("Couldn't put " + label.of(pkg) + " back: " + (fail != null ? fail : output)
+                    + ". Settings → Applications → " + label.of(pkg) + " → Clear cache also undoes it.");
         } else if (cmd.equals(saveCmd)) {
             saveCmd = null;
             boolean saved = ok && output.contains("SAVED");
@@ -410,9 +437,9 @@ final class HealthCards {
         } else if (undos.containsKey(cmd)) {
             String pkg = undos.remove(cmd);
             if (ok && output.contains("Success")) {
-                Set<String> s = spedUp();
-                s.remove(pkg);
-                Store.prefs(a).edit().putStringSet(SPED_UP, s).apply();
+                Map<String, String> m = spedUp();
+                m.remove(pkg);
+                saveSpedUp(m);
                 speedInfo.setText(label.of(pkg) + " is back to normal.");
             } else {
                 speedInfo.setText("Couldn't undo " + label.of(pkg) + ": " + (fail != null ? fail : output));

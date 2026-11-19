@@ -60,26 +60,38 @@ public final class HealthCmds {
     }
 
     /**
-     * "Speed up an app", as one script so it can't stop half-way: two timed cold starts (-S stops the app first, -W
-     * waits until its first frame: "TotalTime: N" ms), a full ahead-of-time compile (faster start and scrolling, some
-     * extra storage; 400 s cap), two more timed cold starts, then the app is closed and Stickman brought back.
-     * Tagged lines for LaunchTime.parse: BEFORE / COMPILE / AFTER / DONE. component: "pkg/activity" from
+     * "Speed up an app", as one script so it can't stop half-way: records how the app is compiled now (WAS, from
+     * dumpsys package dexopt; empty where that dump is missing), two timed cold starts (-S stops the app first, -W
+     * waits until its first frame: "TotalTime: N" ms), a profile-guided compile (speed-profile: the code the app
+     * really uses, as Android itself does when the TV is idle), two more timed cold starts, then the app is closed
+     * and Stickman brought back. The app keeps the compile only when it starts measurably faster; otherwise it
+     * restores WAS (LaunchTime.restoreFilter, {@link #restore}).
+     *
+     * Not "-m speed": measured on a Fire TV Stick 4K Max (2026-11-19), compiling all of Stremio made it start in
+     * 4.0 s instead of 1.25 s (a far bigger file to load on a 1.7 GB stick), while speed-profile kept 1.24 s.
+     * Tagged lines for LaunchTime.parse: WAS / BEFORE / COMPILE / AFTER / DONE. component: "pkg/activity" from
      * query-activities; self: this edition's package.
      */
     public static final Cmd SPEED_UP = Cmd.def("health.speed_up", "Health", 25,
-        "am:start am:force-stop cmd:package grep tail sleep timeout echo");
+        "dumpsys:package am:start am:force-stop cmd:package grep cut tail sleep timeout echo");
     public static String speedUp(String pkg, String component, String self) {
         String launch = "am start -W -S -n " + component + " 2>&1 | grep -m1 TotalTime";
-        return LONG + "for i in 1 2; do echo BEFORE $(" + launch + "); sleep 2; done; "
-            + "echo COMPILE $(timeout 400 cmd package compile -m speed -f " + pkg + " 2>&1 | tail -1); "
+        return LONG + "echo WAS $(dumpsys package dexopt 2>/dev/null | grep -A3 '^  \\[" + pkg + "\\]'"
+            + " | grep -m1 -o 'status=[a-z-]*' | cut -d= -f2); "
+            + "for i in 1 2; do echo BEFORE $(" + launch + "); sleep 2; done; "
+            + "echo COMPILE $(timeout 400 cmd package compile -m speed-profile -f " + pkg + " 2>&1 | tail -1); "
             + "for i in 1 2; do echo AFTER $(" + launch + "); sleep 2; done; "
             + "am force-stop " + pkg + "; am start -n " + self + "/com.clean.stickman.MainActivity >/dev/null 2>&1; echo DONE";
     }
 
-    /** Undoes {@link #compile}: back to how Android compiled it at install. Prints "Success". */
-    public static final Cmd RESET = Cmd.def("health.reset", "Health", 25, "cmd:package timeout tail");
-    public static String reset(String pkg) {
-        return LONG + "timeout 400 cmd package compile --reset " + pkg + " 2>&1 | tail -1";
+    /**
+     * Puts an app back to how it was compiled (filter: LaunchTime.restoreFilter, a known compiler-filter name only).
+     * Used when a speed-up didn't help, and by Undo. Not "compile --reset": Fire OS 8 refuses that to the shell
+     * ("Only the system can clear all profile data"). Prints "Success".
+     */
+    public static final Cmd RESTORE = Cmd.def("health.restore", "Health", 25, "cmd:package timeout tail");
+    public static String restore(String pkg, String filter) {
+        return LONG + "timeout 400 cmd package compile -m " + filter + " -f " + pkg + " 2>&1 | tail -1";
     }
 
     /** Crash digest: stops a misbehaving app. */
