@@ -1,5 +1,4 @@
 import com.clean.stickman.core.Health;
-import com.clean.stickman.core.LaunchTime;
 import com.clean.stickman.core.NetCheck;
 import com.clean.stickman.core.cmd.HealthCmds;
 import com.clean.stickman.core.cmd.StatusCmds;
@@ -129,57 +128,10 @@ public class HealthTest {
         T.eq("The connection works but is slow: too slow for HD video", only.verdict().headline, "speed test alone");
     }
 
-    public void testLaunchComponentsPreferTv() {
-        Map<String, String> m = LaunchTime.components("com.a/.TvMain\ncom.clean.stickman/.MainActivity\nnoise\n"
-            + "com.a/.PhoneMain\norg.xbmc.kodi/org.xbmc.kodi.Splash\n", "com.clean.stickman");
-        T.eq("{com.a=com.a/.TvMain, org.xbmc.kodi=org.xbmc.kodi/org.xbmc.kodi.Splash}", m.toString(), "components");
-    }
-
-    public void testSpeedUpResultIsHonest() {
-        String run = "WAS run-from-apk\nBEFORE TotalTime: 2100\nBEFORE TotalTime: 1900\nCOMPILE Success\n"
-            + "AFTER TotalTime: 1300\nAFTER TotalTime: 1250\nDONE\n";
-        LaunchTime t = LaunchTime.parse(run);
-        T.eq(1900L, t.before, "best before");
-        T.eq(1250L, t.after, "best after");
-        T.eq("run-from-apk", t.was, "was");
-        T.yes(t.done && t.keep(), "kept");
-        T.eq("Kodi now starts in 1.3 s instead of 1.9 s (34% faster).", t.summary("Kodi"), "gain");
-        // measured on the stick 2026-11-19: a full compile made Stremio start in 4.0 s instead of 1.25 s
-        LaunchTime slow = LaunchTime.parse("WAS run-from-apk\nBEFORE TotalTime: 1758\nBEFORE TotalTime: 1248\n"
-            + "COMPILE Success\nAFTER TotalTime: 4371\nAFTER TotalTime: 4052\nDONE");
-        T.eq(LaunchTime.Outcome.SLOWER, slow.outcome(), "slower");
-        T.yes(!slow.keep(), "a slowdown is never kept");
-        T.eq("That made Stremio start slower (4.1 s instead of 1.2 s), so Stickman put it back as it was.",
-            slow.summary("Stremio"), "slower words");
-        LaunchTime same = LaunchTime.parse("BEFORE TotalTime: 1248\nCOMPILE Success\nAFTER TotalTime: 1234\nDONE");
-        T.eq(LaunchTime.Outcome.SAME, same.outcome(), "same");
-        T.yes(!same.keep() && same.summary("X").contains("Nothing was changed"), "no gain, no change");
-        T.eq("Couldn't speed up X: Failure: package not found.",
-            LaunchTime.parse("BEFORE\nCOMPILE Failure: package not found\nAFTER\nDONE").summary("X"), "failure");
-        LaunchTime un = LaunchTime.parse("COMPILE Success\nAFTER TotalTime: 900");
-        T.yes(!un.keep() && un.summary("X").contains("put it back"), "unmeasured is put back");
-    }
-
-    public void testRestoreFilterIsAlwaysARealFilter() {
-        T.eq("speed-profile", LaunchTime.restoreFilter("run-from-apk"), "never compiled: Android's normal, not slow verify");
-        T.eq("verify", LaunchTime.restoreFilter("verify"), "verify stays verify");
-        T.eq("speed-profile", LaunchTime.restoreFilter("speed-profile"), "as it was");
-        T.eq("quicken", LaunchTime.restoreFilter("quicken"), "quicken");
-        T.eq("speed-profile", LaunchTime.restoreFilter(""), "unknown");
-        T.eq("speed-profile", LaunchTime.restoreFilter(null), "none");
-        T.eq("speed-profile", LaunchTime.restoreFilter("x; reboot"), "anything else never reaches the shell");
-    }
-
     public void testCommandsAreLongWhereTheyMustBe() {
         T.yes(HealthCmds.isLong(HealthCmds.network()), "network");
-        T.yes(HealthCmds.isLong(HealthCmds.speedUp("com.a", "com.a/.M", "com.clean.stickman")), "speed up");
-        T.yes(HealthCmds.isLong(HealthCmds.restore("com.a", "verify")), "restore");
-        T.yes(HealthCmds.speedUp("com.a", "com.a/.M", "x").contains("compile -m speed-profile -f com.a"), "profile-guided, not a full compile");
-        T.yes(!HealthCmds.restore("com.a", "verify").contains("--reset"), "Fire OS 8 refuses --reset to the shell");
         T.yes(!HealthCmds.isLong(HealthCmds.report()), "report is quick");
         T.yes(HealthCmds.report().contains(StatusCmds.wifiLine()), "shared wifi line");
-        T.yes(HealthCmds.speedUp("com.a", "com.a/.M", "com.x").endsWith("am start -n com.x/com.clean.stickman.MainActivity >/dev/null 2>&1; echo DONE"),
-            "comes back to this edition's package");
     }
 
     public void testSpeedTestMeasuresAndFailsLoudly() throws Exception {

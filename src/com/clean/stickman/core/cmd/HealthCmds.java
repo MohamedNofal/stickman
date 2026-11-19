@@ -1,16 +1,15 @@
 package com.clean.stickman.core.cmd;
 
 /**
- * The Health page: the one-tap health report, the network check behind "Why is it buffering?", the crash digest's
- * fixes, and "Speed up an app" (launch time measured before and after compiling it). Parsed by core/Health,
- * core/NetCheck and core/LaunchTime.
+ * The Status page's health cards: the one-tap health report, the network check behind "Why is it buffering?" and
+ * the crash digest's fixes. Parsed by core/Health and core/NetCheck.
  */
 public final class HealthCmds {
     private HealthCmds() {}
 
     /**
      * Marks a command the bridge may wait {@link #LONG_MS} for instead of the usual 20 s (BridgeWorker): the network
-     * check pings for several seconds, a launch is timed until the app has drawn, and compiling a big app takes minutes.
+     * check pings several hosts for a few seconds each.
      * ":" is the shell's no-op, so the prefix changes nothing on the stick.
      */
     public static final String LONG = ": long; ";
@@ -57,41 +56,6 @@ public final class HealthCmds {
             + "echo PINGNET; ping -c 5 -i 0.2 -W 2 1.1.1.1 2>&1 | tail -2; "
             + "echo DNS; ping -c 1 -W 2 www.google.com 2>&1 | head -1; "
             + "echo PDNS $(settings get global private_dns_mode 2>/dev/null) $(settings get global private_dns_specifier 2>/dev/null)";
-    }
-
-    /**
-     * "Speed up an app", as one script so it can't stop half-way: records how the app is compiled now (WAS, from
-     * dumpsys package dexopt; empty where that dump is missing), two timed cold starts (-S stops the app first, -W
-     * waits until its first frame: "TotalTime: N" ms), a profile-guided compile (speed-profile: the code the app
-     * really uses, as Android itself does when the TV is idle), two more timed cold starts, then the app is closed
-     * and Stickman brought back. The app keeps the compile only when it starts measurably faster; otherwise it
-     * restores WAS (LaunchTime.restoreFilter, {@link #restore}).
-     *
-     * Not "-m speed": measured on a Fire TV Stick 4K Max (2026-11-19), compiling all of Stremio made it start in
-     * 4.0 s instead of 1.25 s (a far bigger file to load on a 1.7 GB stick), while speed-profile kept 1.24 s.
-     * Tagged lines for LaunchTime.parse: WAS / BEFORE / COMPILE / AFTER / DONE. component: "pkg/activity" from
-     * query-activities; self: this edition's package.
-     */
-    public static final Cmd SPEED_UP = Cmd.def("health.speed_up", "Health", 25,
-        "dumpsys:package am:start am:force-stop cmd:package grep cut tail sleep timeout echo");
-    public static String speedUp(String pkg, String component, String self) {
-        String launch = "am start -W -S -n " + component + " 2>&1 | grep -m1 TotalTime";
-        return LONG + "echo WAS $(dumpsys package dexopt 2>/dev/null | grep -A3 '^  \\[" + pkg + "\\]'"
-            + " | grep -m1 -o 'status=[a-z-]*' | cut -d= -f2); "
-            + "for i in 1 2; do echo BEFORE $(" + launch + "); sleep 2; done; "
-            + "echo COMPILE $(timeout 400 cmd package compile -m speed-profile -f " + pkg + " 2>&1 | tail -1); "
-            + "for i in 1 2; do echo AFTER $(" + launch + "); sleep 2; done; "
-            + "am force-stop " + pkg + "; am start -n " + self + "/com.clean.stickman.MainActivity >/dev/null 2>&1; echo DONE";
-    }
-
-    /**
-     * Puts an app back to how it was compiled (filter: LaunchTime.restoreFilter, a known compiler-filter name only).
-     * Used when a speed-up didn't help, and by Undo. Not "compile --reset": Fire OS 8 refuses that to the shell
-     * ("Only the system can clear all profile data"). Prints "Success".
-     */
-    public static final Cmd RESTORE = Cmd.def("health.restore", "Health", 25, "cmd:package timeout tail");
-    public static String restore(String pkg, String filter) {
-        return LONG + "timeout 400 cmd package compile -m " + filter + " -f " + pkg + " 2>&1 | tail -1";
     }
 
     /** Crash digest: stops a misbehaving app. */
