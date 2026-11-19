@@ -39,7 +39,6 @@ public class HealthTest {
         T.eq(1201, h.linkMbps, "link");
         T.eq(5260, h.freqMhz, "freq");
         T.eq("2026-11-16", h.recordSince, "record since");
-        T.eq("off", h.kodi, "kodi");
         T.eq(1, h.crashes.size(), "one app");
         Health.Crash c = h.crashes.get(0);
         T.eq("com.stremio.one", c.pkg, "pkg");
@@ -52,7 +51,7 @@ public class HealthTest {
 
     public void testFindingsWorstFirstAndNamed() throws Exception {
         Health h = Health.parse(fixture("health_report_fireos8.txt"));
-        T.eq("OK:Memory|OK:Storage|OK:Temperature|OK:Wi-Fi|OK:Stremio|OK:Kodi remote control|",
+        T.eq("OK:Memory|OK:Storage|OK:Temperature|OK:Wi-Fi|OK:Stremio|",
             titles(h.findings(p -> p.equals("com.stremio.one") ? "Stremio" : p)), "findings");
         String r = h.reportText("2026-11-19 21:00", p -> "Stremio", Arrays.asList("Stickman 1.11.0"));
         T.yes(r.contains("Device: AFTMA08C15, Fire OS 8.1.8.5 (RS8185/3898) (Android API 30)\n"), r);

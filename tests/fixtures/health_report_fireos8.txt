@@ -20,4 +20,3 @@ DBFIRST 2026-11-16 22:20:11 system_app_wtf (text, 1501 bytes)
 Process: com.stremio.one
 2026-11-16 22:29:04 data_app_anr (compressed text, 2640 bytes)
 Process: com.stremio.one
-KODI off

@@ -52,7 +52,7 @@ public final class Health {
     private static final Pattern DROP = Pattern.compile("^(\\d{4}-\\d{2}-\\d{2} [0-9:]+) (data|system)_app_(crash|anr) \\(");
     private static final Pattern DATE = Pattern.compile("(\\d{4}-\\d{2}-\\d{2})");
 
-    public String model, maker, fireOs, kodi, recordSince, ssid;
+    public String model, maker, fireOs, recordSince, ssid;
     public int sdk, rssi, linkMbps = -1, freqMhz = -1;
     public long uptimeSec = -1, memTotalMb, memAvailMb, dataTotalMb = -1, dataFreeMb = -1;
     /** Highest reading per sensor (CPU, GPU, SKIN...), in the order first seen. */
@@ -87,8 +87,7 @@ public final class Health {
             } else if (line.startsWith("DBFIRST")) {
                 Matcher d = DATE.matcher(line);
                 if (d.find()) h.recordSince = d.group(1);
-            } else if (line.startsWith("KODI ")) h.kodi = rest(line);
-            else if ((m = MEM.matcher(line)).find()) {
+            } else if ((m = MEM.matcher(line)).find()) {
                 long mb = Long.parseLong(m.group(2)) / 1024;
                 if (m.group(1).equals("MemTotal")) h.memTotalMb = mb; else h.memAvailMb = mb;
             } else if ((m = TEMP.matcher(line)).find()) {
@@ -182,8 +181,6 @@ public final class Health {
         if (uptimeSec >= 14L * 86400)
             f.add(new Finding(Level.WARN, "Not restarted for " + (uptimeSec / 86400) + " days",
                 "Sleep isn't a restart: Settings → My Fire TV → Restart clears built-up slowness."));
-        if ("on".equals(kodi)) f.add(new Finding(Level.OK, "Kodi remote control", "on"));
-        else if ("off".equals(kodi)) f.add(new Finding(Level.OK, "Kodi remote control", "not answering (Kodi is closed, or its remote control is off)"));
         List<Finding> out = new ArrayList<>();
         for (Level l : new Level[] { Level.BAD, Level.WARN, Level.OK })
             for (Finding x : f) if (x.level == l) out.add(x);

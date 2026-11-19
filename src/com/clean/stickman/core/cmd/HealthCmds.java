@@ -23,11 +23,11 @@ public final class HealthCmds {
     /**
      * The health report's facts, one tagged line each (Health.parse): model, Fire OS, memory, storage, temperatures,
      * Wi-Fi, the crash and freeze entries Android kept (header line + "Process:" line each; DBFIRST = the oldest entry
-     * of any kind, i.e. how far back the record goes) and whether Kodi's local remote control (127.0.0.1:9090) listens.
+     * of any kind, i.e. how far back the record goes).
      * Temperatures exist only on Fire OS 8 (guarded, like StatusCmds.cpuTemp).
      */
     public static final Cmd REPORT = Cmd.def("health.report", "Health", 22,
-        "getprop cat grep df tail dumpsys:wifi dumpsys:dropbox pm:path");
+        "getprop cat grep df tail dumpsys:wifi dumpsys:dropbox");
     public static String report() {
         StringBuilder sb = new StringBuilder();
         sb.append("echo MODEL $(getprop ro.product.model); echo MAKER $(getprop ro.product.manufacturer); ")
@@ -40,10 +40,7 @@ public final class HealthCmds {
           .append("for t in");
         for (String t : CRASH_TAGS) sb.append(' ').append(t);
         sb.append("; do dumpsys dropbox --print $t 2>/dev/null")
-          .append(" | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:]+ [a-z_]+ \\(|^Process: '; done; ")
-          .append("if pm path org.xbmc.kodi >/dev/null 2>&1; then ")
-          .append("if grep -q '0100007F:2382 00000000:0000 0A' /proc/net/tcp 2>/dev/null; then echo KODI on; else echo KODI off; fi; ")
-          .append("else echo KODI none; fi");
+          .append(" | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:]+ [a-z_]+ \\(|^Process: '; done");
         return sb.toString();
     }
 
