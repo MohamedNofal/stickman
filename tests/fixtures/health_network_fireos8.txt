@@ -1,0 +1,11 @@
+GW 192.168.0.1
+mWifiInfo SSID: XXX, BSSID: XXX, MAC: XXX, OUI: 8a:08:05, Supplicant state: COMPLETED, Wi-Fi standard: 0, RSSI: -52, Link speed: 1201Mbps, Tx Link speed: 1201Mbps, Max Supported Tx Link speed: -1Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: -1Mbps, Frequency: 5260MHz, Net ID: 0, Metered hint: false, score: 60
+PINGGW
+5 packets transmitted, 5 received, 0% packet loss, time 803ms
+rtt min/avg/max/mdev = 2.204/4.032/7.282/2.173 ms
+PINGNET
+5 packets transmitted, 5 received, 0% packet loss, time 802ms
+rtt min/avg/max/mdev = 17.238/23.335/37.916/7.893 ms
+DNS
+PING www.google.com (142.251.154.119) 56(84) bytes of data.
+PDNS null null

@@ -21,8 +21,17 @@ public final class StatusCmds {
     public static final Cmd DEVICE_INFO = Cmd.def("status.device_info", "Status", 22, "grep df tail dumpsys:wifi getprop");
     public static String deviceInfo() {
         return "grep -E 'MemTotal|MemAvailable' /proc/meminfo; " + cpuTemp()
-            + "df -h /data | tail -1; dumpsys wifi | grep -m1 'RSSI'; "
+            + "df -h /data | tail -1; " + wifiLine() + "; "
             + "ip -4 addr show wlan0 2>/dev/null | grep -m1 'inet '; getprop ro.build.version.name";
+    }
+
+    /**
+     * The Wi-Fi status line ("... RSSI: -52, Link speed: 1201Mbps, ... Frequency: 5260MHz ..."). Matching on "RSSI"
+     * alone caught a log line of the Wi-Fi state machine ("CMD_ONESHOT_RSSI_POLL") first on Fire OS 8, so the Status
+     * page showed no Wi-Fi at all.
+     */
+    public static String wifiLine() {
+        return "dumpsys wifi 2>/dev/null | grep -m1 -E 'RSSI: -?[0-9]+, Link speed'";
     }
 
     /**

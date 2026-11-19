@@ -1,0 +1,23 @@
+MODEL AFTMA08C15
+MAKER Amazon
+OS Fire OS 8.1.8.5 (RS8185/3898)
+SDK 30
+UP 873987.64 3295063.36
+MemTotal:        1710032 kB
+MemAvailable:     276924 kB
+DF /dev/block/dm-6 5159932 2691020 2344572 54% /storage/emulated/0/Android/obb
+mWifiInfo SSID: XXX, BSSID: XXX, MAC: XXX, OUI: 8a:08:05, Supplicant state: COMPLETED, Wi-Fi standard: 0, RSSI: -52, Link speed: 1201Mbps, Tx Link speed: 1201Mbps, Max Supported Tx Link speed: -1Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: -1Mbps, Frequency: 5260MHz, Net ID: 0, Metered hint: false, score: 60
+	Temperature{mValue=48.659, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=34.071, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=34.068, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=33.33, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=54.21, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=39.127, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=38.475, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=38.91, mType=3, mName=SKIN, mStatus=0}
+DBFIRST 2026-11-16 22:20:11 system_app_wtf (text, 1501 bytes)
+2026-11-16 22:28:51 data_app_crash (compressed text, 3613 bytes)
+Process: com.stremio.one
+2026-11-16 22:29:04 data_app_anr (compressed text, 2640 bytes)
+Process: com.stremio.one
+KODI off

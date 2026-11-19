@@ -29,7 +29,7 @@ import java.util.ArrayList;
 
 /** App shell: left sidebar of sections + a content area that swaps Page views. Fully D-pad driven. */
 public class MainActivity extends Activity implements Bridge.Listener {
-    static final String[] ALL_SECTIONS = { "Remote", "Tasks", "Apps", "Speed", "Sleep", "Privacy", "Debloat", "Shortcuts", "Status", "Settings" };
+    static final String[] ALL_SECTIONS = { "Remote", "Tasks", "Apps", "Speed", "Health", "Sleep", "Privacy", "Debloat", "Shortcuts", "Status", "Settings" };
     static final String[] SECTIONS = visibleSections();
 
     static String[] visibleSections() {
@@ -81,6 +81,7 @@ public class MainActivity extends Activity implements Bridge.Listener {
             case "Apps": return new AppsPage();
             case "Status": return new StatusPage();
             case "Speed": return new SpeedPage();
+            case "Health": return new HealthPage();
             case "Sleep": return new SleepPage();
             case "Privacy": return new PrivacyPage();
             case "Debloat": return new DebloatPage();

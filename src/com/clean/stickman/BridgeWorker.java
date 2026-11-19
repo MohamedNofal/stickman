@@ -64,8 +64,10 @@ public class BridgeWorker implements Runnable {
                 if (cmd.equals(Ensure.MARKER)) cmd = Ensure.cmd(svc);
                 else cmd = com.clean.stickman.core.cmd.SetupCmds.pathPrefix() + cmd;   // Stickman's own tools on Fire OS 5
                 try {
-                    // the ensure script starts both daemons and runs several pm/am calls: right after boot 20 s is not enough
-                    result = adb.exec(cmd, orig.equals(Ensure.MARKER) ? 60000 : 20000).trim();
+                    // the ensure script starts both daemons and runs several pm/am calls: right after boot 20 s is not enough;
+                    // the Health page's network check, launch timing and compile are marked long (HealthCmds.LONG)
+                    result = adb.exec(cmd, orig.equals(Ensure.MARKER) ? 60000
+                        : com.clean.stickman.core.cmd.HealthCmds.isLong(orig) ? com.clean.stickman.core.cmd.HealthCmds.LONG_MS : 20000).trim();
                 } catch (Throwable e) {
                     Bridge.notifyResult(orig, String.valueOf(e.getMessage()), false);
                     throw e;
