@@ -11,15 +11,15 @@ A no-root power remote and TV manager for **Android TV, Google TV, and Amazon Fi
 > If Stickman helps on your TV, please drop a ⭐ on GitHub! *(Stars were recently reset after an accidental visibility toggle — release download counts remain intact at 2.8k+.)*
 
 - **Remap any remote button** to any app or action: press, double press and hold, and per-app button sets. Built-in layouts for **Fire TV, Google TV, NVIDIA SHIELD TV, Walmart onn., and generic Android TV** remotes, plus Listen mode for learning any extra key. The original action never fires and the new one is instant, with no 5-second delay and no home screen flash.
-- **No root, no computer.** Stickman gets shell access on the TV itself through a small local VPN that only carries its own commands.
+- **No root, no computer.** On Android TV, NVIDIA SHIELD, Google TV, and rooted devices Stickman connects directly via local ADB (or `su`) with zero VPN needed; on unrooted Fire TV it automatically falls back to a tiny local self-ADB bridge.
 - **Makes your TV faster & lighter:** live RAM treemap, one-tap Boost, Lean memory limits, buffering diagnostics, and reversible debloat for both Fire OS and Android TV / Google TV — everything can be undone.
-- **Exclusive features:** built-in **Xbox Cloud Gaming 10-foot TV mode** (with direct **Jump to GTA VI** shortcut) and **official YouTube TV Adblock + SponsorBlock** (no root, wire-optimized per-app L3 VPN; optional $4 one-off supporter unlock).
+- **Exclusive features:** built-in **Xbox Cloud Gaming 10-foot TV mode** (with direct **Jump to GTA VI** shortcut) and **official YouTube TV Adblock + SponsorBlock** (no root; optional $4 one-off supporter unlock).
 
 Tested on Fire TV Stick 4K Max (Fire OS 8) and engineered for both 64-bit (`arm64-v8a`) and 32-bit (`armeabi-v7a`) Android TV / Google TV devices.
 
 **Fire OS 5, 6 and 7 (older sticks): compatibility mode, work in progress.** These versions do not let an app create a virtual remote, so Stickman replays the buttons itself instead (the Status page shows "compatibility mode"). Fire OS 5 also lacks the basic command-line tools Stickman's setup needs, so from 1.9.5 the app brings its own (toybox). Tested on plain Android 5.1, 7.1 and 9 emulators, not on real Fire OS 5/6/7 hardware, so Amazon-specific behaviour is unverified; on Fire OS 5 the connection to the stick itself is untested. Several Speed, Debloat and Privacy features need newer Fire OS versions and do nothing on older ones. If you have one of these sticks, reports are very welcome.
 
-**Using a VPN app too?** Your remapped buttons keep working with another VPN connected. Stickman only needs its own VPN for a few seconds to start after the TV turns on, or to send a change, and asks before it disconnects yours.
+**Using a VPN app too?** On Android TV, NVIDIA SHIELD, Google TV, and rooted devices Stickman runs ADB commands directly without touching your VPN at all. On unrooted Fire TV sticks, your remapped buttons keep working with another VPN connected — Stickman only needs its own bridge for a few seconds when starting after boot or applying a change, and asks before disconnecting yours.
 
 ## Screenshots
 
@@ -36,7 +36,7 @@ Tested on Fire TV Stick 4K Max (Fire OS 8) and engineered for both 64-bit (`arm6
 - **Tasks**: a live map of running apps sized by RAM, with End, Always kill and Protect.
 - **Exclusive Features**:
   - **Xbox Cloud Gaming 10-foot TV mode**: full-screen in-app WebView with a one-tap reversible Samsung Tizen TV compatibility toggle so Xbox Cloud Gaming serves its television layout on your TV, plus a direct **Jump to GTA VI** shortcut.
-  - **Official YouTube TV Adblock + SponsorBlock** *(optional $4 one-off supporter unlock, works offline forever)*: filters ads and auto-skips SponsorBlock segments inside the official YouTube for TV app (`com.google.android.youtube.tv`) via a wire-optimized per-app L3 VPN (jumbo 9000 MTU, CUBIC/SACK/RACK, direct 4K `googlevideo.com` splice, zero root).
+  - **Official YouTube TV Adblock + SponsorBlock** *(optional $4 one-off supporter unlock, works offline forever)*: removes ads and auto-skips SponsorBlock segments inside the official YouTube for TV app (`com.google.android.youtube.tv`) on-device, with no root required.
 - **Apps**: install, update and uninstall apps without the usual prompts. Pick from a hand-picked catalogue of 55 apps (Kodi, VLC, SmartTube, Stremio, Jellyfin, launchers, emulators, IPTV players, VPNs and more; store-only apps open Amazon Appstore on Fire TV or Google Play on Android TV), or type a Downloader code, a link or a GitHub project; Stickman shows what the file really is before it installs it. Apps installed this way update themselves while the TV is asleep.
 - **Speed**:
   - Boost and auto-close.
@@ -61,19 +61,19 @@ Tested on Fire TV Stick 4K Max (Fire OS 8) and engineered for both 64-bit (`arm6
 ## Install
 
 ### Download APK (Fire TV, Android TV & Google TV)
-Direct link (for **Downloader** or any TV browser):
+Direct link (for **Downloader** code **`6684947`** or any TV browser):
 `https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk`
 
 ### On Amazon Fire TV
 1. **Settings → My Fire TV → About**: press OK on the device name 7 times to unlock Developer options.
 2. **Developer options**: turn on **ADB debugging**, and allow **Downloader** to install unknown apps.
-3. Install `stickman.apk`, open Stickman, accept the **VPN request**, then tick **Always allow** on "Allow USB debugging?".
+3. Install `stickman.apk`, open Stickman, and tick **Always allow** on "Allow USB debugging?" (no VPN permission needed when local ADB is allowed).
 
 ### On Android TV & Google TV (SHIELD, Chromecast, Google TV Streamer, onn., Xiaomi, Sony/TCL/Hisense)
 1. **Settings → System → About**: press OK on **Android TV OS build** 7 times to unlock Developer options.
 2. **Developer options**: turn on **USB debugging** (and **Network debugging** on NVIDIA SHIELD TV).
    - *Android TV 12–14 boxes that randomize Wireless debugging ports:* enable **Wireless debugging** and run `adb tcpip 5555` once from a PC/phone after pairing (or set a custom port under **Settings → Fixes → ADB port** inside Stickman).
-3. Install `stickman.apk`, open Stickman, accept the **VPN request**, then tick **Always allow** on "Allow USB debugging?".
+3. Install `stickman.apk`, open Stickman, and tick **Always allow** on "Allow USB debugging?" (no VPN permission needed when local ADB is allowed).
 
 Keep ADB debugging on: Stickman talks to the TV's own debugging service. From 1.9 on, Stickman updates itself; you only install by hand once.
 
@@ -87,7 +87,7 @@ Keep ADB debugging on: Stickman talks to the TV's own debugging service. From 1.
 
 If Stickman is useful to you, you can support its development (and unlock official YouTube TV Adblock + SponsorBlock):
 
-<a href="https://buymeacoffee.com/mohamednofal"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="50"></a>
+<a href="https://ko-fi.com/stickmantv"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Support Stickman on Ko-fi" height="44"></a>
 
 ## More
 
