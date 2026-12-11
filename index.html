@@ -3,49 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stickman Privacy Policy</title>
+  <title>Stickman – Android TV Utility (Google Play Closed Beta)</title>
+  <meta name="description" content="Join the Google Play Closed Beta for Stickman – Android TV Utility: remote button remapper, live task manager, speed optimizer, and sleep timer for Android TV & Google TV.">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2328; }
-    h1, h2 { color: #0f172a; }
-    h1 { border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
-    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
-    .meta { color: #475569; font-size: 0.95em; }
+    :root {
+      --bg: #0f1419;
+      --card: #182028;
+      --border: #2a3642;
+      --text: #eef2f6;
+      --muted: #98a6b5;
+      --accent: #f5a623;
+      --accent-hover: #ffb840;
+      --green: #34c759;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 166, 35, 0.14);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 2rem; line-height: 1.2; }
+    .sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.25rem; }
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+    .step:first-of-type { border-top: 0; padding-top: 4px; }
+    .num {
+      flex: 0 0 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-body { flex: 1; }
+    .step-title { font-weight: 600; margin-bottom: 4px; }
+    .step-desc { color: var(--muted); font-size: 0.94rem; margin: 0 0 10px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: #111;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: #24303c;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #2d3c4b; }
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li { margin: 6px 0; }
+    li strong { color: var(--text); }
+    code {
+      background: #0b0f13;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — Stickman (Google Play Edition)</h1>
-  <p class="meta"><strong>Package:</strong> <code>com.clean.stickman.play</code><br>
-  <strong>Last updated:</strong> December 2026</p>
+  <div class="wrap">
+    <span class="badge">Google Play Closed Beta · Android TV &amp; Google TV</span>
+    <h1>Stickman – Android TV Utility</h1>
+    <p class="sub">
+      Remap TV remote buttons, monitor running apps, boost speed, and set sleep timers — built specifically for the living-room D-pad.
+      Package: <code>com.clean.stickman.play</code>
+    </p>
 
-  <h2>1. Summary</h2>
-  <p>Stickman is a local utility for Android TV and Google TV devices. <strong>We do not collect, store, transmit, or sell any personal data, analytics, crash telemetry, advertising identifiers, or usage history.</strong></p>
+    <div class="card">
+      <h2>How to Join the Google Play Test (3 Quick Steps)</h2>
 
-  <h2>2. Data Processed Locally on Your Device</h2>
-  <p>All app settings (button remapping rules, per-app button profiles, sleep timer settings, auto-close lists, and local ADB port preferences) are stored exclusively on your TV in the app's private storage and local runtime directory. None of this data leaves your device.</p>
+      <div class="step">
+        <div class="num">1</div>
+        <div class="step-body">
+          <div class="step-title">Join the Testers Google Group</div>
+          <p class="step-desc">Google Play requires testers to belong to the open testers group before the opt-in link activates. Use the same Google account you use on your TV.</p>
+          <a class="btn" href="https://groups.google.com/g/stickman-tv-testers" target="_blank" rel="noopener">Join Google Group</a>
+        </div>
+      </div>
 
-  <h2>3. Network Connections</h2>
-  <p>Stickman does not contact any developer-operated analytics, tracking, or account server. Network access is used solely for:</p>
-  <ul>
-    <li><strong>Local loopback communication (<code>127.0.0.1</code> / local LAN IP):</strong> Connecting to your TV's own local Android debugging service and Stickman's local background helper when enabled by you.</li>
-    <li><strong>User-initiated Speed Test (optional):</strong> When you press <em>Speed test</em> on the Status page, your device downloads test data from Cloudflare's public speed-test endpoint (<code>speed.cloudflare.com</code>) solely to measure download throughput.</li>
-    <li><strong>User-initiated Fix Clock (optional):</strong> When you press <em>Fix clock</em> in Settings, your device sends an HTTPS <code>HEAD</code> request to <code>https://www.google.com</code> solely to read the HTTP <code>Date</code> header.</li>
-  </ul>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="step-body">
+          <div class="step-title">Opt In as a Tester on Google Play</div>
+          <p class="step-desc">After joining the group, open the Google Play testing page and click <strong>Become a tester</strong>.</p>
+          <a class="btn" href="https://play.google.com/apps/testing/com.clean.stickman.play" target="_blank" rel="noopener">Become a Tester (Web)</a>
+        </div>
+      </div>
 
-  <h2>4. Permissions Used</h2>
-  <ul>
-    <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Local loopback/LAN communication with your TV's debugging service, plus optional user-initiated network diagnostics.</li>
-    <li><code>RECEIVE_BOOT_COMPLETED</code>: Re-applies your saved remote mappings and automation settings after the TV restarts.</li>
-    <li><code>SYSTEM_ALERT_WINDOW</code>: Displays the optional Screen Off blackout curtain, gentle sleep fade, and virtual mouse pointer cursor.</li>
-    <li><code>BLUETOOTH</code> (Android 11 and below only): Listens for remote reconnection broadcasts after standby to verify that remote remapping is active. No Bluetooth devices are scanned or paired.</li>
-  </ul>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="step-body">
+          <div class="step-title">Install on Your Android TV / Google TV</div>
+          <p class="step-desc">Open the Google Play Store listing to install on your TV device (Android 7.0+ / Android TV &amp; Google TV).</p>
+          <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.clean.stickman.play" target="_blank" rel="noopener">Open in Google Play</a>
+        </div>
+      </div>
 
-  <h2>5. Third-Party Services &amp; Advertising</h2>
-  <p>Stickman contains no third-party advertising SDKs, no analytics SDKs, and no third-party tracking libraries. Purchases and refunds are processed directly by Google Play under Google's own Privacy Policy.</p>
+      <div class="note">
+        <strong>Tip:</strong> Make sure you're signed into the same Google account in both the Google Group and Google Play. Please keep the app installed for at least 14 days to help unlock public Google Play release!
+      </div>
+    </div>
 
-  <h2>6. Children's Privacy</h2>
-  <p>Stickman is a general TV system utility and does not knowingly collect any personal information from anyone, including children under 13.</p>
+    <div class="card">
+      <h2>What's Included in the Google Play Edition</h2>
+      <ul>
+        <li><strong>Remote Button Remapper:</strong> Press, Double-press, and Hold layers, per-app button profiles, Listen mode for any Bluetooth/IR/CEC remote, virtual mouse pointer, and a 10-second Back failsafe.</li>
+        <li><strong>Live Task Manager:</strong> Visual RAM treemap updated every 2 seconds, protect favorite apps, or auto-close background apps.</li>
+        <li><strong>Speed &amp; Memory Optimizer:</strong> One-press Boost, memory trim, auto-close on leave, animation speed controls, and background app sleep.</li>
+        <li><strong>Sleep Timer &amp; Screen Off:</strong> 15–90 minute sleep timer with gentle fade, audio-only Screen Off curtain, and stay-awake during media playback.</li>
+        <li><strong>Shortcuts &amp; Device Health:</strong> Direct system settings shortcuts, live RAM/CPU/Wi-Fi diagnostics, speed test, and full Undo Everything / Restore Defaults.</li>
+        <li><strong>100% Local &amp; Private:</strong> Zero ads, zero analytics, zero tracking.</li>
+      </ul>
+    </div>
 
-  <h2>7. Changes &amp; Contact</h2>
-  <p>If this policy is ever updated, the revised version will be posted at this URL with an updated date. For privacy questions or support, please contact the developer via the support email listed on the Stickman Google Play Store page.</p>
+    <footer>
+      <a href="https://github.com/MohamedNofal/stickman/issues" target="_blank" rel="noopener">Send Feedback / Report Bugs</a>
+      <a href="https://github.com/MohamedNofal/stickman" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
 </body>
 </html>
