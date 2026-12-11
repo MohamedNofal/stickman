@@ -5,6 +5,7 @@
 [![Total Downloads](https://img.shields.io/github/downloads/MohamedNofal/stickman/total?style=flat-square&color=f5a623&label=downloads)](https://github.com/MohamedNofal/stickman/releases)
 [![Latest Release](https://img.shields.io/github/v/release/MohamedNofal/stickman?style=flat-square&color=43a047)](https://github.com/MohamedNofal/stickman/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-Android%20TV%20%C2%B7%20Google%20TV%20%C2%B7%20Fire%20TV-2b2219?style=flat-square)](https://github.com/MohamedNofal/stickman/releases/latest)
+[![Google Play Beta](https://img.shields.io/badge/Google%20Play-Closed%20Beta-414141?style=flat-square&logo=google-play&logoColor=white)](https://mohamednofal.github.io/stickman/)
 
 A no-root power remote and TV manager for **Android TV, Google TV, and Amazon Fire TV** (dual-ABI `arm64-v8a` + `armeabi-v7a`: NVIDIA SHIELD TV, Chromecast with Google TV, Google TV Streamer, Walmart onn. 4K / 4K Pro, Xiaomi Mi Box / TV Box S, Sony / TCL / Hisense Google TV, and all Fire TV Sticks & Cubes).
 
@@ -59,6 +60,18 @@ Tested on Fire TV Stick 4K Max (Fire OS 8) and engineered for both 64-bit (`arm6
 - **Updates itself** (from 1.9): checks GitHub for new releases and can update automatically while the TV is asleep. Only this repository's releases are used, and Android refuses any APK not signed like the installed one.
 
 ## Install
+
+### Google Play Closed Beta (Android TV & Google TV)
+Want to test the **Google Play Edition** (`com.clean.stickman.play` — lightweight remote remapper, live Task Manager, Speed optimizer, Sleep timer, Shortcuts & Health diagnostics) and help unlock public Play Store launch?
+
+1. **Join the open testers Google Group** (using the same Google account as your TV):
+   👉 **[Join Stickman Android TV Testers](https://groups.google.com/g/stickman-tv-testers)**
+2. **Opt in to the Google Play test** (click *Become a tester*):
+   👉 **[Opt in on Google Play (Web)](https://play.google.com/apps/testing/com.clean.stickman.play)**
+3. **Install on your TV / Android device:**
+   👉 **[Open in Google Play Store](https://play.google.com/store/apps/details?id=com.clean.stickman.play)**
+
+Or share the standalone testing page: **[mohamednofal.github.io/stickman](https://mohamednofal.github.io/stickman/)** · Feedback & bug reports: **[GitHub Issues](https://github.com/MohamedNofal/stickman/issues)**.
 
 ### Download APK (Fire TV, Android TV & Google TV)
 Direct link (for **Downloader** code **`6684947`** or any TV browser):
