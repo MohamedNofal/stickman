@@ -22,27 +22,40 @@
 
   <!-- Structured Data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Stickman",
-    "operatingSystem": "Android TV, Fire OS",
-    "applicationCategory": "UtilitiesApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Stickman",
+      "operatingSystem": "Android TV, Fire OS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "url": "https://mohamednofal.github.io/stickman/",
+      "downloadUrl": "https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk",
+      "codeRepository": "https://github.com/MohamedNofal/stickman",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Nofal"
+      },
+      "description": "Free open-source no-root button remapper, task manager, debloater, sleep timer, and app installer for Amazon Fire TV and Android TV."
     },
-    "url": "https://mohamednofal.github.io/stickman/",
-    "downloadUrl": "https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk",
-    "codeRepository": "https://github.com/MohamedNofal/stickman",
-    "license": "https://opensource.org/licenses/MIT",
-    "author": {
-      "@type": "Person",
-      "name": "Mohamed Nofal"
-    },
-    "description": "Free open-source no-root button remapper, task manager, debloater, sleep timer, and app installer for Amazon Fire TV and Android TV."
-  }
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "Fix Your Fire TV in 2 Minutes! Remap Buttons, Free RAM & Stop Bloat (No Root, No PC) — Stickman",
+      "description": "Two-minute walkthrough of Stickman for Fire TV and Android TV: zero-delay remote button remapping on Fire OS 8, live RAM task map, speed optimizer, reversible Amazon debloat & OTA freeze, sleep timer, mouse pointer, and app manager.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Bd0aZCRLJZk/maxresdefault.jpg",
+      "uploadDate": "2026-12-14",
+      "duration": "PT2M6S",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Bd0aZCRLJZk",
+      "contentUrl": "https://youtu.be/Bd0aZCRLJZk"
+    }
+  ]
   </script>
 
   <style>
@@ -363,6 +376,47 @@
       color: #14110e;
     }
 
+    /* Video Walkthrough */
+    .video-shell {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .video-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-deep);
+      aspect-ratio: 16 / 9;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 12px 6px 2px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .video-links-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    .video-links a {
+      color: var(--accent-hi);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .video-links a:hover { text-decoration: underline; }
+
     /* Sections */
     section { padding: 54px 0; }
     .section-head {
@@ -669,6 +723,7 @@
         <span>Stickman</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="#video">Demo</a>
         <a class="hide-sm" href="#features">Features</a>
         <a class="hide-sm" href="#install">Install</a>
         <a class="hide-sm" href="#faq">FAQ</a>
@@ -696,7 +751,10 @@
           <a class="btn btn-primary" href="https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk">
             ⬇ Download Latest APK
           </a>
-          <a class="btn btn-secondary" href="#install">
+          <a class="btn btn-secondary" href="#video">
+            ▶ Watch 2-Min Demo
+          </a>
+          <a class="btn btn-ghost" href="#install">
             Install via Downloader
           </a>
           <a class="btn btn-ghost" href="beta.html">
@@ -738,6 +796,40 @@
             <button class="shot-tab" type="button" data-src="assets/debloat.png" data-title="Reversible Debloat" data-desc="Disable ~37 Amazon extras in one press, reclaim update storage, or freeze OTA updates.">Debloat</button>
             <button class="shot-tab" type="button" data-src="assets/sleep.png" data-title="Sleep Timer &amp; Curtain" data-desc="15–90 minute sleep timer with gentle fade, audio-only Screen Off, and stay-awake for media.">Sleep</button>
             <button class="shot-tab" type="button" data-src="assets/status.png" data-title="Status &amp; Health" data-desc="Live RAM, Wi-Fi signal, storage, daemon status, and clear plain-English diagnostics.">Status</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Walkthrough -->
+    <section id="video">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">2-Minute Walkthrough</div>
+          <h2>See Stickman in action on Fire TV</h2>
+          <p>Zero-delay Fire OS 8 button remapping, live RAM map, reversible debloat &amp; OTA freeze, sleep timer, and 2-minute setup — no root and no PC.</p>
+        </div>
+
+        <div class="video-shell">
+          <div class="tv-frame">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/Bd0aZCRLJZk?rel=0"
+                title="Fix Your Fire TV in 2 Minutes! — Stickman Walkthrough"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-links">
+              <span>Full 1080p walkthrough (2:06) · Chapters included</span>
+              <div class="video-links-group">
+                <a href="https://youtu.be/Bd0aZCRLJZk" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+                <a href="https://youtube.com/shorts/7J0WqVkKd20" target="_blank" rel="noopener">60-Second Short ↗</a>
+                <a href="https://www.youtube.com/@stickmanfiretv" target="_blank" rel="noopener">@stickmanfiretv ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -940,6 +1032,7 @@
     <div class="container footer-inner">
       <div><strong>Stickman</strong> · Built by Mohamed Nofal · MIT License</div>
       <div class="footer-links">
+        <a href="https://www.youtube.com/@stickmanfiretv" target="_blank" rel="noopener">YouTube</a>
         <a href="https://github.com/MohamedNofal/stickman/releases" target="_blank" rel="noopener">Releases</a>
         <a href="https://github.com/MohamedNofal/stickman/issues" target="_blank" rel="noopener">Report a Bug</a>
         <a href="beta.html">Google Play Beta</a>
