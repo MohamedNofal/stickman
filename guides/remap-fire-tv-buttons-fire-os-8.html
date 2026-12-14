@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remap Fire TV Remote Buttons on Fire OS 8 (No Root, Zero Delay) — Stickman</title>
+  <meta name="description" content="Step-by-step guide to remapping Prime Video, Netflix, Apps, and any remote button on Fire TV Stick 4K / 4K Max (Fire OS 8) & Android TV with zero delay, no home flash, and no PC.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#14110e">
+  <link rel="canonical" href="https://mohamednofal.github.io/stickman/guides/remap-fire-tv-buttons-fire-os-8.html">
+  <link rel="icon" type="image/png" href="../assets/icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mohamednofal.github.io/stickman/guides/remap-fire-tv-buttons-fire-os-8.html">
+  <meta property="og:title" content="Remap Fire TV Remote Buttons on Fire OS 8 (No Root, Zero Delay) — Stickman">
+  <meta property="og:description" content="Step-by-step guide to remapping Prime Video, Netflix, Apps, and any remote button on Fire TV Stick 4K / 4K Max (Fire OS 8) & Android TV with zero delay, no home flash, and no PC.">
+  <meta property="og:image" content="https://mohamednofal.github.io/stickman/assets/banner-640.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Remap Fire TV Remote Buttons on Fire OS 8 (Zero Delay, No Root)",
+    "description": "Step-by-step guide to remapping Prime Video, Netflix, Apps, and any remote button on Fire TV Stick 4K / 4K Max (Fire OS 8) & Android TV with zero delay, no home flash, and no PC.",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Stickman for Fire TV & Android TV"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Enable ADB Debugging",
+        "text": "On your Fire TV, open Settings \u2192 My Fire TV \u2192 About, press OK on your device name 7 times, then turn on ADB debugging under Developer Options."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Install Stickman via Downloader",
+        "text": "Open Downloader and enter https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk, then install and open Stickman."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Approve the One-Time Local Bridge",
+        "text": "Accept the local loopback VPN prompt (no traffic leaves your TV) and tick Always allow on \u201cAllow USB debugging?\u201d. Stickman releases the VPN automatically once active."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Pick Any Button & Assign Actions",
+        "text": "In the Remote tab, select Prime Video, Netflix, Apps, or press Listen for a button to capture any key. Assign separate actions for Press, Double press, and Hold \u2014 or create per-app profiles."
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does remapping work while my VPN app is connected?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Stickman only uses Android's VPN slot briefly during initial setup or when applying settings, and asks before touching an active VPN. Once running, your remapped buttons work alongside NordVPN, Surfshark, ProtonVPN, or WireGuard."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this also work on Nvidia Shield, Google TV Streamer, and Onn 4K?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Stickman works on Android TV and Google TV (API 24\u201335) as well as Fire OS 5, 6, 7, and 8 \u2014 and an Android TV Google Play Closed Beta is available on our Play Beta page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I want to restore the original buttons?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hold the Back button for 10 seconds at any time for an instant emergency release, or go to Settings \u2192 Undo everything inside Stickman."
+        }
+      }
+    ]
+  }
+]
+  </script>
+  <style>
+    :root {
+      --bg: #120f0c; --bg-elev: #1b1612; --bg-card: #211b16; --bg-deep: #0c0a08;
+      --border: #3a2f25; --border-strong: #564434; --text: #f6efe7; --muted: #b5a798;
+      --dim: #8a7d6f; --accent: #f5a623; --accent-hi: #ffbc47;
+      --accent-soft: rgba(245, 166, 35, 0.14); --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12); --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(900px 420px at 50% -80px, rgba(245, 166, 35, 0.13), transparent 65%), var(--bg);
+      color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-hi); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+      background: rgba(18, 15, 12, 0.85); border-bottom: 1px solid rgba(58, 47, 37, 0.65);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.1rem; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #14110e !important; font-weight: 700; }
+    .crumb { padding: 26px 0 8px; font-size: 0.88rem; color: var(--dim); }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent-hi); }
+    h1 { margin: 8px 0 14px; font-size: clamp(1.9rem, 4.4vw, 2.75rem); line-height: 1.12; letter-spacing: -0.025em; }
+    .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 24px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { display: inline-flex; padding: 4px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; background: var(--accent-soft); border: 1px solid rgba(245,166,35,0.34); color: var(--accent-hi); }
+    .pill.green { background: var(--green-soft); border-color: rgba(74,222,128,0.3); color: var(--green); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .btn-primary { background: var(--accent); color: #14110e; }
+    .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); }
+    .tv-frame { background: linear-gradient(180deg, #27201a, #17130f); border: 1px solid var(--border-strong); border-radius: 18px; padding: 12px; margin: 24px 0 32px; }
+    .video-box { position: relative; border-radius: 11px; overflow: hidden; background: var(--bg-deep); aspect-ratio: 16 / 9; }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin: 20px 0; }
+    h2 { margin: 34px 0 12px; font-size: 1.45rem; letter-spacing: -0.015em; }
+    h3 { margin: 18px 0 8px; font-size: 1.1rem; color: var(--accent-hi); }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    code { background: var(--bg-deep); border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: var(--text); font-size: 0.88em; word-break: break-all; }
+    ol.steps { list-style: none; padding: 0; margin: 0; }
+    ol.steps li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid rgba(58,47,37,0.65); }
+    ol.steps li:first-child { border-top: 0; padding-top: 4px; }
+    .num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #14110e; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.88rem; margin-top: 2px; }
+    details { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 700; color: var(--text); }
+    details p { margin: 10px 0 0; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 22px 0 40px; }
+    .related a { display: block; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--text); }
+    .related a:hover { border-color: var(--accent); }
+    .related span { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 5px; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 42px; margin-top: 32px; font-size: 0.9rem; color: var(--dim); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); text-decoration: none; margin-right: 14px; }
+    footer a:hover { color: var(--accent-hi); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../assets/icon-512.png" alt="Stickman icon">
+        <span>Stickman</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../beta.html">Play Beta</a>
+        <a href="https://github.com/MohamedNofal/stickman" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk">Download APK</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="crumb"><a href="../">Stickman</a> / Guides / Fire OS 8 & Android TV Guide</div>
+    <div class="pill-row">
+      <span class="pill">Fire OS 8 & Android TV Guide</span>
+      <span class="pill green">Free · Open Source · No Root</span>
+    </div>
+    <h1>How to Remap Fire TV Remote Buttons on Fire OS 8 (Zero Delay, No Root)</h1>
+    <p class="lead">Amazon locks down Accessibility services on Fire OS 8, which causes traditional button mappers to flash the original app or stall for 5 seconds. Here is how to remap Prime Video, Netflix, and every other remote button cleanly on-device with zero delay and no root.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk">⬇ Download Latest Stickman APK</a>
+      <a class="btn btn-secondary" href="../#install">Full Downloader Guide</a>
+    </div>
+
+    <div class="tv-frame">
+      <div class="video-box">
+        <iframe src="https://www.youtube-nocookie.com/embed/Bd0aZCRLJZk?start=14&rel=0"
+          title="How to Remap Fire TV Remote Buttons on Fire OS 8 (Zero Delay, No Root)" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div style="padding:10px 4px 2px;font-size:0.88rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+        <span>Demo jumps straight to 0:14 — Zero-Delay Remote Button Remapper</span>
+        <a href="https://youtu.be/Bd0aZCRLJZk?t=14" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </div>
+
+    <h2>Why regular button mappers struggle on Fire OS 8</h2>
+    <p>Older Android remapping apps wait for the original app (like Prime Video or Netflix) to launch before switching away, causing an annoying splash screen or a 5-second Amazon Home lockout. Stickman runs a tiny local daemon on-device that intercepts the key event before Fire OS acts on it — giving you instant press, double-press, hold, and per-app rules while remaining 100% compatible with NordVPN, Surfshark, WireGuard, and other VPN apps.</p>
+
+    <h2>Step-by-Step Instructions</h2>
+    <div class="card">
+      <ol class="steps">
+          <li><div class="num">1</div><div><strong>Enable ADB Debugging:</strong> On your Fire TV, open <em>Settings → My Fire TV → About</em>, press <strong>OK</strong> on your device name 7 times, then turn on <strong>ADB debugging</strong> under Developer Options.</div></li>
+          <li><div class="num">2</div><div><strong>Install Stickman via Downloader:</strong> Open <strong>Downloader</strong> and enter <code>https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk</code>, then install and open Stickman.</div></li>
+          <li><div class="num">3</div><div><strong>Approve the One-Time Local Bridge:</strong> Accept the local loopback VPN prompt (no traffic leaves your TV) and tick <strong>Always allow</strong> on <em>“Allow USB debugging?”</em>. Stickman releases the VPN automatically once active.</div></li>
+          <li><div class="num">4</div><div><strong>Pick Any Button & Assign Actions:</strong> In the <strong>Remote</strong> tab, select <strong>Prime Video</strong>, <strong>Netflix</strong>, <strong>Apps</strong>, or press <strong>Listen for a button</strong> to capture any key. Assign separate actions for <strong>Press</strong>, <strong>Double press</strong>, and <strong>Hold</strong> — or create per-app profiles.</div></li>
+      </ol>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+      <details><summary>Does remapping work while my VPN app is connected?</summary><p>Yes. Stickman only uses Android's VPN slot briefly during initial setup or when applying settings, and asks before touching an active VPN. Once running, your remapped buttons work alongside NordVPN, Surfshark, ProtonVPN, or WireGuard.</p></details>
+      <details><summary>Does this also work on Nvidia Shield, Google TV Streamer, and Onn 4K?</summary><p>Yes. Stickman works on Android TV and Google TV (API 24–35) as well as Fire OS 5, 6, 7, and 8 — and an Android TV Google Play Closed Beta is available on our Play Beta page.</p></details>
+      <details><summary>What if I want to restore the original buttons?</summary><p>Hold the Back button for 10 seconds at any time for an instant emergency release, or go to Settings → Undo everything inside Stickman.</p></details>
+
+    <h2>More Fire TV &amp; Android TV Guides</h2>
+    <div class="related">
+      <a href="debloat-firestick-stop-updates.html"><strong>How to Debloat a Fire TV Stick & Freeze Fire OS Updates (No Root, No PC)</strong><span>Debloat & OTA Freeze Guide</span></a>
+      <a href="speed-up-slow-firestick-free-ram.html"><strong>Fix a Slow, Laggy Fire TV Stick: Live RAM Task Manager & One-Tap Boost</strong><span>Performance & RAM Guide</span></a>
+      <a href="fire-tv-mouse-toggle-sleep-timer.html"><strong>Built-In Mouse Pointer, Sleep Timer & Audio-Only Screen Off for Fire OS 8</strong><span>Living-Room Controls Guide</span></a>
+    </div>
+
+    <footer>
+      <div><strong>Stickman</strong> · Free &amp; Open Source (MIT)</div>
+      <div>
+        <a href="../">Home</a>
+        <a href="https://www.youtube.com/@stickmanfiretv" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://github.com/MohamedNofal/stickman" target="_blank" rel="noopener">GitHub</a>
+        <a href="../beta.html">Play Beta</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

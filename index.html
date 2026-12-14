@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stickman — No-Root Button Remapper, Debloater &amp; Manager for Fire TV &amp; Android TV</title>
   <meta name="description" content="Free, open-source Fire TV &amp; Android TV utility. Remap remote buttons on Fire OS 8 with zero delay, free RAM, disable Amazon bloat &amp; OTA updates, set sleep timers, and manage apps — no root and no PC required.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+  <meta name="google-site-verification" content="dz8CW9_wOSBALmP0SYfr0YFAE-QmMSdpRc3QdnTzq5g">
   <meta name="theme-color" content="#14110e">
   <link rel="canonical" href="https://mohamednofal.github.io/stickman/">
   <link rel="icon" type="image/png" href="assets/icon-512.png">
@@ -23,39 +25,77 @@
   <!-- Structured Data -->
   <script type="application/ld+json">
   [
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Stickman",
-      "operatingSystem": "Android TV, Fire OS",
-      "applicationCategory": "UtilitiesApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "url": "https://mohamednofal.github.io/stickman/",
-      "downloadUrl": "https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk",
-      "codeRepository": "https://github.com/MohamedNofal/stickman",
-      "license": "https://opensource.org/licenses/MIT",
-      "author": {
-        "@type": "Person",
-        "name": "Mohamed Nofal"
-      },
-      "description": "Free open-source no-root button remapper, task manager, debloater, sleep timer, and app installer for Amazon Fire TV and Android TV."
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stickman",
+    "operatingSystem": "Android TV, Fire OS",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      "name": "Fix Your Fire TV in 2 Minutes! Remap Buttons, Free RAM & Stop Bloat (No Root, No PC) — Stickman",
-      "description": "Two-minute walkthrough of Stickman for Fire TV and Android TV: zero-delay remote button remapping on Fire OS 8, live RAM task map, speed optimizer, reversible Amazon debloat & OTA freeze, sleep timer, mouse pointer, and app manager.",
-      "thumbnailUrl": "https://i.ytimg.com/vi/Bd0aZCRLJZk/maxresdefault.jpg",
-      "uploadDate": "2026-12-14",
-      "duration": "PT2M6S",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/Bd0aZCRLJZk",
-      "contentUrl": "https://youtu.be/Bd0aZCRLJZk"
-    }
-  ]
+    "url": "https://mohamednofal.github.io/stickman/",
+    "downloadUrl": "https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk",
+    "codeRepository": "https://github.com/MohamedNofal/stickman",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Mohamed Nofal"
+    },
+    "description": "Free open-source no-root button remapper, task manager, debloater, sleep timer, and app installer for Amazon Fire TV and Android TV."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Fix Your Fire TV in 2 Minutes! Remap Buttons, Free RAM & Stop Bloat (No Root, No PC) \u2014 Stickman",
+    "description": "Two-minute walkthrough of Stickman for Fire TV and Android TV: zero-delay remote button remapping on Fire OS 8, live RAM task map, speed optimizer, reversible Amazon debloat & OTA freeze, sleep timer, mouse pointer, and app manager.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Bd0aZCRLJZk/maxresdefault.jpg",
+    "uploadDate": "2026-12-14",
+    "duration": "PT2M6S",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/Bd0aZCRLJZk",
+    "contentUrl": "https://youtu.be/Bd0aZCRLJZk"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does Stickman ask for a VPN permission?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fire TV blocks apps from running shell commands directly, so Stickman opens a tiny local loopback tunnel purely to talk to your TV's own ADB debugging service \u2014 no internet traffic ever leaves your device. Once the background daemon starts, Stickman releases the VPN automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will Stickman interfere with my VPN app (NordVPN, Surfshark, WireGuard, etc.)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Once your remapped buttons are active, Stickman's daemon keeps running completely independently of Android's VPN slot, so you can keep your regular VPN connected full-time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe? What if I want to revert everything?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every tweak is recorded in a local journal, so Settings -> Undo everything cleanly reverses every change, and holding Back for 10 seconds acts as an emergency remapper release."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need root or a computer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything installs and runs directly on your Fire TV or Android TV with only standard ADB debugging turned on in Developer Options."
+        }
+      }
+    ]
+  }
+]
   </script>
 
   <style>
@@ -726,6 +766,7 @@
         <a class="hide-sm" href="#video">Demo</a>
         <a class="hide-sm" href="#features">Features</a>
         <a class="hide-sm" href="#install">Install</a>
+        <a class="hide-sm" href="#guides">Guides</a>
         <a class="hide-sm" href="#faq">FAQ</a>
         <a href="beta.html">Play Beta</a>
         <a href="https://github.com/MohamedNofal/stickman" target="_blank" rel="noopener">GitHub</a>
@@ -979,6 +1020,47 @@
             </div>
             <p>Ships bundled toybox and chunked ADB support for older 4K / 2nd Gen sticks with software pointer and core utilities.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guides -->
+    <section id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Step-by-Step Guides</div>
+          <h2>Fire TV &amp; Android TV walkthroughs</h2>
+          <p>Detailed no-root guides for remapping Fire OS 8 buttons, debloating, speeding up slow sticks, and adding a sleep timer &amp; mouse pointer.</p>
+        </div>
+        <div class="compat-grid">
+          <a class="compat-card" href="guides/remap-fire-tv-buttons-fire-os-8.html" style="text-decoration:none;display:block">
+            <div class="compat-top">
+              <strong>Remap Fire TV Remote Buttons on Fire OS 8</strong>
+              <span class="tag full">Guide</span>
+            </div>
+            <p>Replace Prime Video &amp; Netflix buttons with zero delay, press/double-press/hold rules, and full VPN compatibility.</p>
+          </a>
+          <a class="compat-card" href="guides/debloat-firestick-stop-updates.html" style="text-decoration:none;display:block">
+            <div class="compat-top">
+              <strong>Debloat a Firestick &amp; Freeze Fire OS Updates</strong>
+              <span class="tag full">Guide</span>
+            </div>
+            <p>Disable ~37 Amazon extras safely, reclaim hidden update storage, and toggle opt-in OTA freeze with 1-tap undo.</p>
+          </a>
+          <a class="compat-card" href="guides/speed-up-slow-firestick-free-ram.html" style="text-decoration:none;display:block">
+            <div class="compat-top">
+              <strong>Speed Up a Slow Firestick &amp; Free Up RAM</strong>
+              <span class="tag full">Guide</span>
+            </div>
+            <p>Use the live visual RAM task treemap, 1-tap Boost, Lean memory, and background CPU limits to fix lag.</p>
+          </a>
+          <a class="compat-card" href="guides/fire-tv-mouse-toggle-sleep-timer.html" style="text-decoration:none;display:block">
+            <div class="compat-top">
+              <strong>Fire OS 8 Mouse Toggle, Sleep Timer &amp; Screen Off</strong>
+              <span class="tag full">Guide</span>
+            </div>
+            <p>Built-in D-pad mouse pointer, 15–90 minute sleep timer with gentle fade, and audio-only Screen Off mode.</p>
+          </a>
         </div>
       </div>
     </section>
