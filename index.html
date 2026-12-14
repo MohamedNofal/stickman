@@ -3,185 +3,1044 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stickman – Android TV Utility (Google Play Closed Beta)</title>
-  <meta name="description" content="Join the Google Play Closed Beta for Stickman – Android TV Utility: remote button remapper, live task manager, speed optimizer, and sleep timer for Android TV & Google TV.">
+  <title>Stickman — No-Root Button Remapper, Debloater &amp; Manager for Fire TV &amp; Android TV</title>
+  <meta name="description" content="Free, open-source Fire TV &amp; Android TV utility. Remap remote buttons on Fire OS 8 with zero delay, free RAM, disable Amazon bloat &amp; OTA updates, set sleep timers, and manage apps — no root and no PC required.">
+  <meta name="theme-color" content="#14110e">
+  <link rel="canonical" href="https://mohamednofal.github.io/stickman/">
+  <link rel="icon" type="image/png" href="assets/icon-512.png">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mohamednofal.github.io/stickman/">
+  <meta property="og:title" content="Stickman — Power Remote &amp; Manager for Fire TV &amp; Android TV">
+  <meta property="og:description" content="Remap any remote button with zero delay on Fire OS 8 &amp; Android TV, boost speed, stop bloat &amp; OTA updates, and install apps — no root, no PC, 100% reversible.">
+  <meta property="og:image" content="https://mohamednofal.github.io/stickman/assets/banner-640.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stickman — Fire TV &amp; Android TV Remapper &amp; Manager">
+  <meta name="twitter:description" content="No-root Fire OS 8 button remapping, live RAM task map, reversible debloat, OTA freeze, sleep timer &amp; Downloader-ready app manager.">
+  <meta name="twitter:image" content="https://mohamednofal.github.io/stickman/assets/banner-640.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stickman",
+    "operatingSystem": "Android TV, Fire OS",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://mohamednofal.github.io/stickman/",
+    "downloadUrl": "https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk",
+    "codeRepository": "https://github.com/MohamedNofal/stickman",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Mohamed Nofal"
+    },
+    "description": "Free open-source no-root button remapper, task manager, debloater, sleep timer, and app installer for Amazon Fire TV and Android TV."
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #0f1419;
-      --card: #182028;
-      --border: #2a3642;
-      --text: #eef2f6;
-      --muted: #98a6b5;
+      --bg: #120f0c;
+      --bg-elev: #1b1612;
+      --bg-card: #211b16;
+      --bg-deep: #0c0a08;
+      --border: #3a2f25;
+      --border-strong: #564434;
+      --text: #f6efe7;
+      --muted: #b5a798;
+      --dim: #8a7d6f;
       --accent: #f5a623;
-      --accent-hover: #ffb840;
-      --green: #34c759;
-      --blue: #3b82f6;
+      --accent-hi: #ffbc47;
+      --accent-soft: rgba(245, 166, 35, 0.14);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12);
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 460px at 50% -80px, rgba(245, 166, 35, 0.14), transparent 65%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(245, 166, 35, 0.14);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 12px;
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
     }
-    h1 { margin: 0 0 10px; font-size: 2rem; line-height: 1.2; }
-    .sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(18, 15, 12, 0.82);
+      border-bottom: 1px solid rgba(58, 47, 37, 0.65);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #14110e !important;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .nav-cta:hover { background: var(--accent-hi); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+    }
+    .pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 20px;
     }
-    .card h2 { margin: 0 0 14px; font-size: 1.25rem; }
-    .step {
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 166, 35, 0.34);
+      color: var(--accent-hi);
+    }
+    .pill.green {
+      background: var(--green-soft);
+      border-color: rgba(74, 222, 128, 0.3);
+      color: var(--green);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .hero h1 {
+      margin: 0 auto 16px;
+      max-width: 820px;
+      font-size: clamp(2.15rem, 5vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 670px;
+      font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #14110e;
+      box-shadow: 0 10px 28px rgba(245, 166, 35, 0.24);
+    }
+    .btn-primary:hover { background: var(--accent-hi); }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: #2a221c;
+      border-color: var(--accent);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Downloader quick-copy bar */
+    .dl-bar {
+      max-width: 720px;
+      margin: 0 auto 34px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .dl-bar-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .dl-bar-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .dl-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .copy-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: #2c241d;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent-hi); }
+
+    /* Trust strip */
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .check { color: var(--green); font-weight: 800; }
+
+    /* Screenshot Showcase */
+    .showcase {
+      margin: 24px 0 64px;
+    }
+    .tv-frame {
+      background: linear-gradient(180deg, #27201a, #17130f);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .tv-screen {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-deep);
+      aspect-ratio: 16 / 9;
+      cursor: zoom-in;
+    }
+    .tv-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.18s ease;
+    }
+    .screen-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 6px 2px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .screen-caption strong { color: var(--text); }
+    .shot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .shot-tab {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .shot-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .shot-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #14110e;
+    }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 166, 35, 0.28);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Install Tabs */
+    .install-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .plat-tabs {
+      display: inline-flex;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      margin-bottom: 22px;
+    }
+    .plat-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .plat-tab.active {
+      background: var(--accent);
+      color: #14110e;
+    }
+    .plat-panel { display: none; }
+    .plat-panel.active { display: block; }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .steps li {
       display: flex;
       gap: 14px;
-      align-items: flex-start;
       padding: 14px 0;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(58, 47, 37, 0.7);
     }
-    .step:first-of-type { border-top: 0; padding-top: 4px; }
-    .num {
-      flex: 0 0 32px;
-      height: 32px;
+    .steps li:first-child { border-top: 0; padding-top: 4px; }
+    .step-num {
+      flex: 0 0 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--accent);
-      color: #111;
-      font-weight: 700;
+      color: #14110e;
+      font-weight: 800;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-top: 2px;
     }
-    .step-body { flex: 1; }
-    .step-title { font-weight: 600; margin-bottom: 4px; }
-    .step-desc { color: var(--muted); font-size: 0.94rem; margin: 0 0 10px; }
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      background: var(--accent);
-      color: #111;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: #24303c;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background: #2d3c4b; }
-    .note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      background: rgba(59, 130, 246, 0.08);
-      border: 1px solid rgba(59, 130, 246, 0.28);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 12px;
-    }
-    ul { margin: 0; padding-left: 20px; color: var(--muted); }
-    li { margin: 6px 0; }
-    li strong { color: var(--text); }
-    code {
-      background: #0b0f13;
+    .step-text strong { color: var(--text); }
+    .step-text { color: var(--muted); font-size: 0.96rem; }
+    .step-text code {
+      background: var(--bg-deep);
       border: 1px solid var(--border);
       padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.88em;
+      border-radius: 6px;
       color: var(--text);
+      font-size: 0.86rem;
+      word-break: break-all;
     }
-    footer {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+    .callout {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 166, 35, 0.3);
+      color: var(--text);
       font-size: 0.92rem;
+    }
+
+    /* Compatibility */
+    .compat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .compat-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .compat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .compat-top strong { font-size: 1rem; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .tag.full { background: var(--green-soft); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.28); }
+    .tag.compat { background: var(--accent-soft); color: var(--accent-hi); border: 1px solid rgba(245, 166, 35, 0.3); }
+    .compat-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* FAQ */
+    .faq {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    details[open] { border-color: var(--border-strong); }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.3rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, #271e16 0%, #1b1510 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 38px 28px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+    }
+    .cta-box p {
+      margin: 0 auto 22px;
+      max-width: 560px;
       color: var(--muted);
     }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 46px;
+      margin-top: 24px;
+      color: var(--dim);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 7, 6, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1100px, 95vw);
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 860px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links .hide-sm { display: none; }
+    }
+    @media (max-width: 620px) {
+      .grid-3, .compat-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 28px; }
+      .dl-bar { flex-direction: column; align-items: stretch; }
+      .copy-btn { width: 100%; }
+      .screen-caption { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">Google Play Closed Beta · Android TV &amp; Google TV</span>
-    <h1>Stickman – Android TV Utility</h1>
-    <p class="sub">
-      Remap TV remote buttons, monitor running apps, boost speed, and set sleep timers — built specifically for the living-room D-pad.
-      Package: <code>com.clean.stickman.play</code>
-    </p>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="assets/icon-512.png" alt="Stickman icon">
+        <span>Stickman</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#install">Install</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a href="beta.html">Play Beta</a>
+        <a href="https://github.com/MohamedNofal/stickman" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk">Download APK</a>
+      </nav>
+    </div>
+  </header>
 
-    <div class="card">
-      <h2>How to Join the Google Play Test (3 Quick Steps)</h2>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill-row">
+          <span class="pill"><span class="dot"></span> <span id="verPill">Latest Release · Open Source (MIT)</span></span>
+          <span class="pill green">No Root · No PC Required</span>
+        </div>
+        <h1>Take back control of your <span>Fire TV &amp; Android TV</span>.</h1>
+        <p class="hero-sub">
+          Remap hardcoded remote buttons with zero delay on Fire OS 8 &amp; Android TV, free RAM, stop background bloat &amp; OTA updates, and manage apps — all directly on your TV and 100% reversible.
+        </p>
 
-      <div class="step">
-        <div class="num">1</div>
-        <div class="step-body">
-          <div class="step-title">Join the Testers Google Group</div>
-          <p class="step-desc">Google Play requires testers to belong to the open testers group before the opt-in link activates. Use the same Google account you use on your TV.</p>
-          <a class="btn" href="https://groups.google.com/g/stickman-tv-testers" target="_blank" rel="noopener">Join Google Group</a>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk">
+            ⬇ Download Latest APK
+          </a>
+          <a class="btn btn-secondary" href="#install">
+            Install via Downloader
+          </a>
+          <a class="btn btn-ghost" href="beta.html">
+            Google Play Closed Beta
+          </a>
+        </div>
+
+        <div class="dl-bar">
+          <div class="dl-bar-meta">
+            <div class="dl-bar-label">Downloader / Direct APK URL</div>
+            <code id="apkUrl">https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk</code>
+          </div>
+          <button class="copy-btn" type="button" id="copyApkBtn">Copy URL</button>
+        </div>
+
+        <div class="trust-strip">
+          <span><span class="check">✓</span> Works alongside VPN apps</span>
+          <span><span class="check">✓</span> Zero ads &amp; zero tracking</span>
+          <span><span class="check">✓</span> Self-updating from GitHub</span>
+          <span><span class="check">✓</span> 1-tap “Undo everything”</span>
+        </div>
+
+        <!-- Interactive Screenshot Showcase -->
+        <div class="showcase">
+          <div class="tv-frame">
+            <div class="tv-screen" id="screenBox" title="Click to zoom">
+              <img id="shotImg" src="assets/remote.png" alt="Stickman Remote Button Remapper on Fire TV">
+            </div>
+            <div class="screen-caption">
+              <div><strong id="shotTitle">Remote Remapper</strong> — <span id="shotDesc">Press, double-press, hold, and per-app overrides with zero delay and no Amazon home flash.</span></div>
+              <span style="font-size:0.82rem;color:var(--dim)">Click image to zoom</span>
+            </div>
+          </div>
+
+          <div class="shot-tabs" role="tablist" aria-label="App screens">
+            <button class="shot-tab active" type="button" data-src="assets/remote.png" data-title="Remote Remapper" data-desc="Press, double-press, hold, and per-app overrides with zero delay and no Amazon home flash.">Remote</button>
+            <button class="shot-tab" type="button" data-src="assets/tasks.png" data-title="Live Task Map" data-desc="Visual RAM treemap of running apps with 1-click End, Always kill, and Protect.">Tasks</button>
+            <button class="shot-tab" type="button" data-src="assets/speed.png" data-title="Speed &amp; Memory" data-desc="1-tap Boost, Trim on sleep, Lean memory, background CPU limits, and app starvation.">Speed</button>
+            <button class="shot-tab" type="button" data-src="assets/debloat.png" data-title="Reversible Debloat" data-desc="Disable ~37 Amazon extras in one press, reclaim update storage, or freeze OTA updates.">Debloat</button>
+            <button class="shot-tab" type="button" data-src="assets/sleep.png" data-title="Sleep Timer &amp; Curtain" data-desc="15–90 minute sleep timer with gentle fade, audio-only Screen Off, and stay-awake for media.">Sleep</button>
+            <button class="shot-tab" type="button" data-src="assets/status.png" data-title="Status &amp; Health" data-desc="Live RAM, Wi-Fi signal, storage, daemon status, and clear plain-English diagnostics.">Status</button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="step">
-        <div class="num">2</div>
-        <div class="step-body">
-          <div class="step-title">Opt In as a Tester on Google Play</div>
-          <p class="step-desc">After joining the group, open the Google Play testing page and click <strong>Become a tester</strong>.</p>
-          <a class="btn" href="https://play.google.com/apps/testing/com.clean.stickman.play" target="_blank" rel="noopener">Become a Tester (Web)</a>
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Built for the TV D-pad</div>
+          <h2>Everything your streaming stick should have shipped with</h2>
+          <p>Lightweight, native, and designed around real living-room bottlenecks — not phone menus shrunk onto a TV.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">🎮</div>
+            <h3>Zero-Delay Button Remapper</h3>
+            <p>Map press, double-press, and hold on Prime, Netflix, or any remote button — including per-app rules. The original app never flashes and a 10-second Back hold always releases safely.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">📊</div>
+            <h3>Live RAM Task Map</h3>
+            <p>See exactly which apps are eating your memory in a live visual treemap. End hogs in one click, protect your daily apps, or auto-close background apps when you leave them.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">⚡</div>
+            <h3>Speed, Debloat &amp; OTA Freeze</h3>
+            <p>One-press Boost, memory trim on sleep, Lean memory, reversible disabling of ~37 Amazon extras, and opt-in Fire OS OTA update freeze — all without root.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">📦</div>
+            <h3>Built-in App Manager</h3>
+            <p>Install from a curated 55-app TV catalogue (Kodi, Stremio, VLC, Jellyfin, launchers, VPNs &amp; more), Downloader codes, direct links, or GitHub repos — with automatic overnight updates.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🌙</div>
+            <h3>Sleep Timer &amp; Mouse Pointer</h3>
+            <p>Set a 15–90 minute sleep timer with gentle fade, turn the screen off while keeping audio playing, or toggle a built-in D-pad mouse pointer for sideloaded apps.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🛡️</div>
+            <h3>100% Reversible &amp; Private</h3>
+            <p>Every change is journaled on-device. Hit <strong>Undo everything</strong> anytime to restore your stick cleanly — even after a reinstall. MIT open-source with zero ads or tracking.</p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="step">
-        <div class="num">3</div>
-        <div class="step-body">
-          <div class="step-title">Install on Your Android TV / Google TV</div>
-          <p class="step-desc">Open the Google Play Store listing to install on your TV device (Android 7.0+ / Android TV &amp; Google TV).</p>
-          <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.clean.stickman.play" target="_blank" rel="noopener">Open in Google Play</a>
+    <!-- Install Guide -->
+    <section id="install">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">2-Minute Setup</div>
+          <h2>Install directly on your TV — no PC needed</h2>
+          <p>Stickman updates itself from GitHub once installed, so you only sideload once.</p>
+        </div>
+
+        <div class="install-shell">
+          <div class="plat-tabs" role="tablist" aria-label="Platform install steps">
+            <button class="plat-tab active" type="button" data-plat="firetv">Amazon Fire TV</button>
+            <button class="plat-tab" type="button" data-plat="androidtv">Android TV / Google TV</button>
+          </div>
+
+          <div class="plat-panel active" id="panel-firetv">
+            <ol class="steps">
+              <li>
+                <div class="step-num">1</div>
+                <div class="step-text"><strong>Unlock Developer Options:</strong> Open <em>Settings → My Fire TV → About</em> and press <strong>OK</strong> on your device name 7 times.</div>
+              </li>
+              <li>
+                <div class="step-num">2</div>
+                <div class="step-text"><strong>Enable ADB &amp; Unknown Apps:</strong> In <em>Developer Options</em>, turn on <strong>ADB debugging</strong> and allow <strong>Downloader</strong> under <em>Install unknown apps</em>.</div>
+              </li>
+              <li>
+                <div class="step-num">3</div>
+                <div class="step-text"><strong>Install Stickman:</strong> Open <strong>Downloader</strong>, enter <code>https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk</code>, and install.</div>
+              </li>
+              <li>
+                <div class="step-num">4</div>
+                <div class="step-text"><strong>One-Time Approval:</strong> Open Stickman, accept the local <strong>VPN request</strong>, then tick <strong>Always allow</strong> on <em>“Allow USB debugging?”</em>. Done!</div>
+              </li>
+            </ol>
+            <div class="callout">
+              <strong>Using another VPN app?</strong> Stickman only uses its local VPN briefly at boot or when applying a change, and asks before disconnecting yours — your remapped buttons keep working while your VPN is active.
+            </div>
+          </div>
+
+          <div class="plat-panel" id="panel-androidtv">
+            <ol class="steps">
+              <li>
+                <div class="step-num">1</div>
+                <div class="step-text"><strong>Choose your edition:</strong> Download the full GitHub APK via Downloader / Send Files to TV, or join the <a href="beta.html" style="color:var(--accent);font-weight:700">Google Play Closed Beta</a> for one-click Play Store installs.</div>
+              </li>
+              <li>
+                <div class="step-num">2</div>
+                <div class="step-text"><strong>Enable USB / Network Debugging:</strong> Open <em>Settings → System → About</em>, click <em>Android TV OS build</em> 7 times, then enable <strong>USB debugging</strong> in <em>Developer Options</em>.</div>
+              </li>
+              <li>
+                <div class="step-num">3</div>
+                <div class="step-text"><strong>Approve Local Bridge:</strong> Launch Stickman and tap <strong>Always allow</strong> on the local debugging prompt. Tested on Nvidia Shield TV, Chromecast / Google TV Streamer, Onn 4K, and Mi Box.</div>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="note">
-        <strong>Tip:</strong> Make sure you're signed into the same Google account in both the Google Group and Google Play. Please keep the app installed for at least 14 days to help unlock public Google Play release!
+    <!-- Compatibility -->
+    <section id="compatibility">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Hardware Support</div>
+          <h2>Built for Fire OS 8, older Fire TVs &amp; Android TV</h2>
+        </div>
+        <div class="compat-grid">
+          <div class="compat-card">
+            <div class="compat-top">
+              <strong>Fire TV Stick 4K / 4K Max (Fire OS 8)</strong>
+              <span class="tag full">Full Support</span>
+            </div>
+            <p>Full virtual-remote remapping (zero delay), live task map, debloat, OTA freeze, sleep fade, and built-in app manager.</p>
+          </div>
+          <div class="compat-card">
+            <div class="compat-top">
+              <strong>Android TV &amp; Google TV (API 24–35)</strong>
+              <span class="tag full">Full Support</span>
+            </div>
+            <p>Nvidia Shield TV, Google TV Streamer, Chromecast with Google TV, Onn 4K/Pro, Xiaomi Mi Box &amp; Sony/TCL TVs.</p>
+          </div>
+          <div class="compat-card">
+            <div class="compat-top">
+              <strong>Fire TV Cube 2nd/3rd Gen &amp; Fire OS 7</strong>
+              <span class="tag compat">Supported</span>
+            </div>
+            <p>Compatibility remapping mode, task manager, speed controls, debloat, sleep timer, and native mouse pointer.</p>
+          </div>
+          <div class="compat-card">
+            <div class="compat-top">
+              <strong>Older Fire OS 5 &amp; 6 Sticks</strong>
+              <span class="tag compat">Compat Mode</span>
+            </div>
+            <p>Ships bundled toybox and chunked ADB support for older 4K / 2nd Gen sticks with software pointer and core utilities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Questions</div>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Why does Stickman ask for a VPN permission?</summary>
+            <p>Fire TV blocks apps from running shell commands directly, so Stickman opens a tiny local loopback tunnel purely to talk to your TV's own ADB debugging service — no internet traffic ever leaves your device. Once the background daemon starts, Stickman releases the VPN automatically.</p>
+          </details>
+          <details>
+            <summary>Will Stickman interfere with my VPN app (NordVPN, Surfshark, WireGuard, etc.)?</summary>
+            <p>No. Once your remapped buttons are active, Stickman's daemon keeps running completely independently of Android's VPN slot, so you can keep your regular VPN connected full-time. If Stickman ever needs the VPN briefly to apply a new setting, it asks before touching yours.</p>
+          </details>
+          <details>
+            <summary>Is it safe? What if I want to revert everything?</summary>
+            <p>Yes. Stickman never touches the home launcher, Settings, remote services, or whatever is currently playing. Every tweak is recorded in a local journal, so <strong>Settings → Undo everything</strong> cleanly reverses every change — and holding <strong>Back for 10 seconds</strong> acts as an emergency remapper release.</p>
+          </details>
+          <details>
+            <summary>Do I need root or a computer?</summary>
+            <p>No. Everything installs and runs directly on your Fire TV or Android TV with only standard ADB debugging turned on in Developer Options.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to make your Fire TV feel fast again?</h2>
+          <p>Download the latest signed APK straight from GitHub Releases, or support ongoing development on Ko-fi.</p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn btn-primary" href="https://github.com/MohamedNofal/stickman/releases/latest/download/stickman.apk">⬇ Download Latest APK</a>
+            <a class="btn btn-secondary" href="https://github.com/MohamedNofal/stickman" target="_blank" rel="noopener">View Source on GitHub</a>
+            <a class="btn btn-ghost" href="https://ko-fi.com/stickmantv" target="_blank" rel="noopener">Support on Ko-fi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Stickman</strong> · Built by Mohamed Nofal · MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/MohamedNofal/stickman/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/MohamedNofal/stickman/issues" target="_blank" rel="noopener">Report a Bug</a>
+        <a href="beta.html">Google Play Beta</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://ko-fi.com/stickmantv" target="_blank" rel="noopener">Ko-fi</a>
       </div>
     </div>
+  </footer>
 
-    <div class="card">
-      <h2>What's Included in the Google Play Edition</h2>
-      <ul>
-        <li><strong>Remote Button Remapper:</strong> Press, Double-press, and Hold layers, per-app button profiles, Listen mode for any Bluetooth/IR/CEC remote, virtual mouse pointer, and a 10-second Back failsafe.</li>
-        <li><strong>Live Task Manager:</strong> Visual RAM treemap updated every 2 seconds, protect favorite apps, or auto-close background apps.</li>
-        <li><strong>Speed &amp; Memory Optimizer:</strong> One-press Boost, memory trim, auto-close on leave, animation speed controls, and background app sleep.</li>
-        <li><strong>Sleep Timer &amp; Screen Off:</strong> 15–90 minute sleep timer with gentle fade, audio-only Screen Off curtain, and stay-awake during media playback.</li>
-        <li><strong>Shortcuts &amp; Device Health:</strong> Direct system settings shortcuts, live RAM/CPU/Wi-Fi diagnostics, speed test, and full Undo Everything / Restore Defaults.</li>
-        <li><strong>100% Local &amp; Private:</strong> Zero ads, zero analytics, zero tracking.</li>
-      </ul>
-    </div>
-
-    <footer>
-      <a href="https://github.com/MohamedNofal/stickman/issues" target="_blank" rel="noopener">Send Feedback / Report Bugs</a>
-      <a href="https://github.com/MohamedNofal/stickman" target="_blank" rel="noopener">GitHub Repository</a>
-      <a href="privacy.html">Privacy Policy</a>
-    </footer>
+  <!-- Screenshot Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="assets/remote.png" alt="Expanded Stickman screenshot">
   </div>
+
+  <script>
+    // Copy Downloader APK URL
+    (function () {
+      const btn = document.getElementById("copyApkBtn");
+      const url = document.getElementById("apkUrl").textContent.trim();
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = "Copied ✓";
+          setTimeout(() => (btn.textContent = "Copy URL"), 2000);
+        } catch {
+          const r = document.createRange();
+          r.selectNodeContents(document.getElementById("apkUrl"));
+          const s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          btn.textContent = "Selected";
+          setTimeout(() => (btn.textContent = "Copy URL"), 2000);
+        }
+      });
+    })();
+
+    // Interactive screenshot switcher + zoom lightbox
+    (function () {
+      const tabs = document.querySelectorAll(".shot-tab");
+      const img = document.getElementById("shotImg");
+      const title = document.getElementById("shotTitle");
+      const desc = document.getElementById("shotDesc");
+      const box = document.getElementById("screenBox");
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          img.src = tab.dataset.src;
+          img.alt = "Stickman " + tab.dataset.title + " screenshot";
+          title.textContent = tab.dataset.title;
+          desc.textContent = tab.dataset.desc;
+        });
+      });
+
+      box.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      });
+      lb.addEventListener("click", () => {
+        lb.classList.remove("open");
+        lb.setAttribute("aria-hidden", "true");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb.classList.contains("open")) {
+          lb.classList.remove("open");
+          lb.setAttribute("aria-hidden", "true");
+        }
+      });
+    })();
+
+    // Fire TV / Android TV install tabs
+    (function () {
+      const tabs = document.querySelectorAll(".plat-tab");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          document.querySelectorAll(".plat-panel").forEach((p) => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("panel-" + tab.dataset.plat).classList.add("active");
+        });
+      });
+    })();
+
+    // Live latest release tag from GitHub API (non-blocking)
+    (function () {
+      fetch("https://api.github.com/repos/MohamedNofal/stickman/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" }
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && data.tag_name) {
+            document.getElementById("verPill").textContent = data.tag_name + " · Free & Open Source (MIT)";
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
 </body>
 </html>
