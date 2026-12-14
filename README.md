@@ -14,7 +14,7 @@ A no-root power remote and TV manager for **Android TV, Google TV, and Amazon Fi
 - **Remap any remote button** to any app or action: press, double press and hold, and per-app button sets. Built-in layouts for **Fire TV, Google TV, NVIDIA SHIELD TV, Walmart onn., and generic Android TV** remotes, plus Listen mode for learning any extra key. The original action never fires and the new one is instant, with no 5-second delay and no home screen flash.
 - **No root, no computer.** On Android TV, NVIDIA SHIELD, Google TV, and rooted devices Stickman connects directly via local ADB (or `su`) with zero VPN needed; on unrooted Fire TV it automatically falls back to a tiny local self-ADB bridge.
 - **Makes your TV faster & lighter:** live RAM treemap, one-tap Boost, Lean memory limits, buffering diagnostics, and reversible debloat for both Fire OS and Android TV / Google TV — everything can be undone.
-- **Exclusive features:** built-in **Xbox Cloud Gaming 10-foot TV mode** (with direct **Jump to GTA VI** shortcut) and **official YouTube TV Adblock + SponsorBlock** (no root; optional $4 one-off supporter unlock).
+- **Exclusive features:** built-in **Xbox Cloud Gaming 10-foot TV mode** (with direct **Jump to GTA VI** shortcut) and **official YouTube TV Adblock + SponsorBlock** (no root; optional [$8 one-time unlock](https://stickman-pay.m7md-7amdi.workers.dev/)).
 
 Tested on Fire TV Stick 4K Max (Fire OS 8) and engineered for both 64-bit (`arm64-v8a`) and 32-bit (`armeabi-v7a`) Android TV / Google TV devices.
 
@@ -37,7 +37,7 @@ Tested on Fire TV Stick 4K Max (Fire OS 8) and engineered for both 64-bit (`arm6
 - **Tasks**: a live map of running apps sized by RAM, with End, Always kill and Protect.
 - **Exclusive Features**:
   - **Xbox Cloud Gaming 10-foot TV mode**: full-screen in-app WebView with a one-tap reversible Samsung Tizen TV compatibility toggle so Xbox Cloud Gaming serves its television layout on your TV, plus a direct **Jump to GTA VI** shortcut.
-  - **Official YouTube TV Adblock + SponsorBlock** *(optional $4 one-off supporter unlock, works offline forever)*: removes ads and auto-skips SponsorBlock segments inside the official YouTube for TV app (`com.google.android.youtube.tv`) on-device, with no root required.
+  - **Official YouTube TV Adblock + SponsorBlock** *(optional [$8 one-time unlock](https://stickman-pay.m7md-7amdi.workers.dev/), works offline forever)*: removes ads and auto-skips SponsorBlock segments inside the official YouTube for TV app (`com.google.android.youtube.tv`) on-device, with no root required.
 - **Apps**: install, update and uninstall apps without the usual prompts. Pick from a hand-picked catalogue of 55 apps (Kodi, VLC, SmartTube, Stremio, Jellyfin, launchers, emulators, IPTV players, VPNs and more; store-only apps open Amazon Appstore on Fire TV or Google Play on Android TV), or type a Downloader code, a link or a GitHub project; Stickman shows what the file really is before it installs it. Apps installed this way update themselves while the TV is asleep.
 - **Speed**:
   - Boost and auto-close.
@@ -98,7 +98,9 @@ Keep ADB debugging on: Stickman talks to the TV's own debugging service. From 1.
 
 ## Support
 
-If Stickman is useful to you, you can support its development (and unlock official YouTube TV Adblock + SponsorBlock):
+Get the [Stickman Supporter Pass](https://stickman-pay.m7md-7amdi.workers.dev/) for a one-time payment of $8 to unlock Adblock and SponsorBlock in the official YouTube TV app.
+
+You can also support Stickman on Ko-fi.
 
 <a href="https://ko-fi.com/stickmantv"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Support Stickman on Ko-fi" height="44"></a>
 
