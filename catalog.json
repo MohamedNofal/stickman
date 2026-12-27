@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T13:11:54Z",
+  "generated": "2026-12-27T14:09:03Z",
   "apps": [
     {
       "id": "kodi",
@@ -1304,6 +1304,28 @@
       "downloads": 50196,
       "published": "2026-10-31",
       "stars": 2369
+    },
+    {
+      "id": "wolflauncher",
+      "name": "Wolf Launcher",
+      "category": "Launchers",
+      "summary": "A classic, customisable ad-free TV home screen (no longer updated).",
+      "homepage": "https://archive.org/details/wolf-launcher-0.1.9-wolf_20220314",
+      "package": "com.wolf.firelauncher",
+      "version": "0.1.9-Wolf",
+      "minSdk": 1,
+      "tv": true,
+      "signer": "ea1270015ddbc06fd3b57b06b123c8c828ed5f76193611a18e8bd1fa7037819b",
+      "source": "url:https://archive.org/download/wolf-launcher-0.1.9-wolf_20220314/WolfLauncher_0.1.9-Wolf.apk",
+      "files": {
+        "any": {
+          "url": "https://archive.org/download/wolf-launcher-0.1.9-wolf_20220314/WolfLauncher_0.1.9-Wolf.apk",
+          "size": 3272501,
+          "sha256": "d03ed56bb5564aa5b3e668831484917616510b02db4dde6a813d49a352054d05",
+          "versionCode": 11900120
+        }
+      },
+      "art": "banner"
     },
     {
       "id": "couchtv",
